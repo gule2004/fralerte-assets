@@ -1,0 +1,70 @@
+{
+  "id": "/?source=pwa",
+  "name": "First Responder 112 France",
+  "short_name": "FR 112 France",
+  "description": "Simulateur de régulation opérationnelle 18/112, SAMU 15, Police/Gendarmerie 17, Enquêtes judiciaires et Secours en mer (SNSM/GMAR).",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
+  "background_color": "#091526",
+  "theme_color": "#0b1e36",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["games", "simulation"],
+  "screenshots": [
+    {
+      "src": "assets/banner.jpg",
+      "sizes": "1024x558",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Console de régulation 18/112, SAMU 15 et Police 17 sur carte OpenStreetMap"
+    },
+    {
+      "src": "assets/crises/attentat_crise.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Cellule de Crise Préfectorale (COD) — Plans ORSEC et moyens spécialisés"
+    },
+    {
+      "src": "assets/screenshots/mobile-portrait.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Interface mobile et écrans pliants First Responder 112 France"
+    }
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ouvrir le portail 112",
+      "short_name": "Portail 112",
+      "url": "./?source=pwa-shortcut"
+    }
+  ]
+}

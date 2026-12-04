@@ -1,0 +1,7 @@
+# Robots des moteurs de recherche (Google, Bing, Qwant, DuckDuckGo, Ecosia…)
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /server/
+
+Sitemap: https://frresponder112.gulehome.fr/sitemap.xml

@@ -1,0 +1,1233 @@
+{
+  "currentVersion": "6.9.4",
+  "releases": [
+    {
+      "version": "6.9.4",
+      "date": "2026-12-04",
+      "title": "Conformité Microsoft Store, Google Play Store & Suppression de Compte (BÊTA v6.9.4)",
+      "summary": "Préparation complète à la publication sur le Microsoft Store, Google Play Store et itch.io : politique de confidentialité RGPD dédiée, suppression de compte en autonomie dans Mon profil et manifest PWA complet avec captures.",
+      "highlights": [
+        {
+          "title": "Politique de Confidentialité RGPD (privacy.html)",
+          "desc": "Nouvelle page dédiée détaillant les données collectées, l'absence de publicité et de revente de données, et la procédure directe de suppression (#suppression-compte) exigée par les stores."
+        },
+        {
+          "title": "Suppression de Compte en Autonomie",
+          "desc": "Tout joueur connecté peut désormais supprimer définitivement son compte et ses données depuis Mon profil après confirmation du mot de passe (DELETE /api/accounts/me et POST /api/accounts/me/delete)."
+        },
+        {
+          "title": "Manifest PWA Enrichi & Guide de Publication",
+          "desc": "Ajout de screenshots multi-formats (1024x558, 1280x720 et 720x1280 mobile), prefer_related_applications: false, launch_handler et guide complet PWABuilder / Bubblewrap / Google Play / itch.io."
+        }
+      ]
+    },
+    {
+      "version": "6.9.3",
+      "date": "2026-12-04",
+      "title": "Plein Écran Windows / PWA & Cohérence SMUR ≥ 50 % (BÊTA v6.9.3)",
+      "summary": "Lancement plein écran complet sur l'application Windows (masquant la barre de titre et la barre des tâches) et correction définitive des fausses demandes SMUR et libellés « Maintien en vie » sur victimes à 74 %.",
+      "highlights": [
+        {
+          "title": "Application Windows & PWA Plein Écran Complet",
+          "desc": "FirstResponder112.exe démarre en plein écran complet (--start-fullscreen, Startup Boost désactivé et secours F11 ciblé), le manifest PWA passe en display: fullscreen et un réglage local active le plein écran automatique (touche F11 pour basculer, Alt+F4 pour quitter)."
+        },
+        {
+          "title": "Fin des Fausses Demandes SMUR à 74 %",
+          "desc": "Protection de ensureVictimClinicalState(v, it) contre les ré-évaluations sans contexte d'intervention, nettoyage des drapeaux criticalUnder30 lorsque la jauge est >= 30 % et suppression des tirages SMUR aléatoires sur les victimes stables à >= 50 %."
+        },
+        {
+          "title": "Affichage X-A-B-C-D-E & Bilans IA Cohérents",
+          "desc": "Passage systématique de l'intervention à renderVictimXabcdeHtml(v, it), détection fiable de l'exposition hypothermie / sauvetage en mer (E) et filtrage des renforts SMUR injustifiés dans syncAiReportReinforcements."
+        }
+      ]
+    },
+    {
+      "version": "6.9.2",
+      "date": "2026-12-03",
+      "title": "Blocage Définitif de la Popup « Enregistrer l'adresse ? » (BÊTA v6.9.2)",
+      "summary": "Neutralisation à 4 niveaux de l'heuristique Chrome/Edge proposant d'enregistrer chaque adresse d'intervention dans le profil navigateur lors du traitement des fiches 112.",
+      "highlights": [
+        {
+          "title": "Isolation Form-Par-Champ & Attributs Non-Sémantiques",
+          "desc": "Chaque champ de la fiche (appelant, code postal, commune, numéro, voie, repère, victimes) est désormais isolé dans son propre micro-formulaire sans soumission, avec noms neutres et autocomplete=\"one-time-code\"."
+        },
+        {
+          "title": "Vidage Sécurisé Avant Détricotage DOM",
+          "desc": "Passage en readOnly et vidage des inputs avant tout remplacement innerHTML lors du rafraîchissement ou de la clôture d'intervention pour empêcher Chrome de détecter une soumission d'adresse."
+        },
+        {
+          "title": "Suppression des Libellés For-Id Ciblés",
+          "desc": "Remplacement des balises label for=\"f_*\" par des libellés interactifs neutres conservant le focus au clic tout en bloquant la détection heuristique."
+        }
+      ]
+    },
+    {
+      "version": "6.9.1",
+      "date": "2026-12-03",
+      "title": "Lieux Aquatiques OSM Exacts & Cohérence Lac / Rivière (BÊTA v6.9.1)",
+      "summary": "Correction des 29 coordonnées aquatiques (15 rivières/lacs/canaux et 14 zones côtières) sur OpenStreetMap réel, séparation stricte des scénarios lac vs rivière vs canal et amélioration de la détection des embarcations retournées.",
+      "highlights": [
+        {
+          "title": "Coordonnées OpenStreetMap Exactes sur L'Eau",
+          "desc": "Recalage des 15 points rivières/lacs/canaux (dont L'Orne à Thury-Harcourt, Lac de Pont-l'Évêque, Lac de la Dathée, La Seulles à Creully, Canal et Bassin Saint-Pierre) et des 14 points littoraux directement sur les plans d'eau réels (zéro point en pleine ville)."
+        },
+        {
+          "title": "Cohérence Stricte Texte ↔ Plan d'Eau",
+          "desc": "Distinction réelle type 'lac' vs 'riviere' vs 'canal' : un appel sur une rivière ne génère plus un scénario 'au milieu du lac', et un appel sur lac reste exclusivement cohérent avec le plan d'eau."
+        },
+        {
+          "title": "Auto-Classification Embarcation & Réponses Adaptées",
+          "desc": "Priorisation automatique vers embarcation_derive_lac pour les chavirages de barque/canoë/catamaran, libellés locaux adaptés BLS/SAV sur plans d'eau intérieurs et prompt IA contraint par le type exact de plan d'eau."
+        }
+      ]
+    },
+    {
+      "version": "6.9",
+      "date": "2026-12-03",
+      "title": "Grand Audit Sécurité & Stabilisation Complète (BÊTA v6.9)",
+      "summary": "Passe complète de durcissement sécurité, fiabilisation serveur/multijoueur, correction des blocages de simulation, hôpitaux RMED, secours maritimes, prisons/enquêtes, flotte/bourse et cohérence UI/données.",
+      "highlights": [
+        {
+          "title": "Durcissement Sécurité Serveur, Sessions & XSS UI",
+          "desc": "Protection CSRF/Origin, en-têtes HTTP de sécurité (CSP, X-Content-Type-Options, Referrer-Policy), anti-spoofing X-Forwarded-For, authentification stricte sur les routes externes et WebSocket, assainissement DOMParser des popups HTML, validation stricte des URLs/sprites et verrouillage contre les fuites de tokens."
+        },
+        {
+          "title": "Fiabilisation Simulation, Secours Maritimes & Radio",
+          "desc": "Nettoyage complet des engins détachés/annulés, protection contre les NaN et ré-engagement propre en Statut 1, navigation nautique 100 % eau sans faux blocages sur lacs/rivières/Orne, réveil automatique des VSAV/SMUR au quai de débarquement, gestion fiable du remorqueur Abeille (port) et filtrage de disponibilité incluant les pannes."
+        },
+        {
+          "title": "Stabilisation Mod-RMED, Crises COD, Enquêtes & Flotte/Bourse",
+          "desc": "Conservation du Plan Blanc manuel/COD et des lits ajoutés lors des snapshots, récupération des sorties transport orphelines, contrôle atomique de capacité des prisons, sécurisation transactionnelle des achats/reventes/bourse et cohérence complète des 136 mots-clés d'appel."
+        }
+      ]
+    },
+    {
+      "version": "6.8",
+      "date": "03/12/2026",
+      "title": "BÊTA v6.8 : Secours Maritimes, Remorqueur Abeille, Drone sur Zone & Durées Réalistes",
+      "summary": "Correction complète de la coordination mer ↔ quai (attente des VSAV/SMUR au débarquement, retour automatique de la SNSM vers le quai en Semi-Auto et Expert), déploiement du remorqueur haute mer Abeille avec remorquage au port des navires en perdition, affichage en direct du drone au-dessus de la vraie zone d'intervention et recalibrage des durées de soins après changement de vitesse.",
+      "highlights": [
+        {
+          "title": "Attente à quai & débarquement systématique SNSM",
+          "desc": "Les VSAV, ambulances et SMUR arrivés au point côtier attendent le débarquement avant de lancer bilan ou premiers soins, tandis que la SNSM/hélicoptère ramène systématiquement chaque victime au quai en Mode Semi-Auto/Assisté (et en action principale en Expert) avant réveil automatique."
+        },
+        {
+          "title": "Remorqueur Abeille dès le départ & remorquage vers le port",
+          "desc": "Le Remorqueur Haute Mer ABEILLE est déployé dans les ports côtiers et intégré aux interventions en mer/navire en détresse pour tracter les bateaux à la dérive jusqu'au port le plus proche."
+        },
+        {
+          "title": "Drone sur zone d'accident & durées soins corrigées",
+          "desc": "Le drone effectue désormais son balayage thermique directement sur les coordonnées de l'accident (en mer ou sur terre) relié à son VCD, et le recalcul dynamique supprime les durées aberrantes de ~2 h sur soins de base."
+        }
+      ]
+    },
+    {
+      "version": "6.7",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.7 : Rééquilibrage Réaliste Sorties & Retours à Domicile",
+      "summary": "Ajustement réaliste de la disponibilité d'un proche lors des sorties hospitalières selon la lourdeur du séjour (position allongée requise après REA, BRULES, SMR, CSG, USP, fractures bassin/fémur…), l'âge (>= 75 ans) et l'horaire nocturne, avec garde-fou anti-série limitant à 2 sorties familiales consécutives maximum.",
+      "highlights": [
+        {
+          "title": "Priorité réaliste au transport sanitaire (VSL / Ambulance)",
+          "desc": "Les séjours lourds ou nécessitant un transport allongé passent à 85 % de transport sanitaire requis (75 % pour les >= 75 ans ou sorties nocturnes, 62 % en sortie standard), redonnant une vraie place aux VSL et ambulances de retour à domicile."
+        },
+        {
+          "title": "Garde-fou anti-série (max 2 proches disponibles de suite)",
+          "desc": "Impossible d'enchaîner 10 sorties d'affilée avec un proche disponible : au-delà de 2 sorties familiales consécutives, la suivante impose automatiquement un transport retour à domicile."
+        },
+        {
+          "title": "Messages contextuels selon la situation clinique",
+          "desc": "La fiche indique désormais si le retour nécessite un transport allongé médicalisé, concerne une personne âgée isolée ou correspond à une absence de proche."
+        }
+      ]
+    },
+    {
+      "version": "6.6",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.6 : Déblocage Engagement Transferts & Véhicules Statut 1",
+      "summary": "Correction complète du blocage du bouton « Engager moyen(s) adaptés » sur les mutations inter-hospitalières et retours à domicile : prise en compte des véhicules en retour disponible (Statut 1), protection des transferts hospitaliers contre l'auto-annulation, pré-engagement partiel possible et messages d'alerte visibles.",
+      "highlights": [
+        {
+          "title": "Véhicules en Statut 1 (Retour dispo) immédiatement réengageables",
+          "desc": "getBestSecondaryPlan et dispatchSecondary utilisent désormais unitFree(u), débloquant les UMH, ambulances, VSAV et SMUR sur le chemin du retour (phase back) même si u.mission pointe encore sur le dossier clôturé."
+        },
+        {
+          "title": "Protection & auto-réparation des demandes de transfert",
+          "desc": "Les transferts Mod-RMED et retours à domicile ne peuvent plus être passés en « canceled » par les purges automatiques ou boutons « Tout refuser », et toute demande annulée ou orpheline est automatiquement réactivée au clic."
+        },
+        {
+          "title": "Engagement partiel & feedback visible dans la modale Hôpitaux",
+          "desc": "Si seule une Ambulance/VSAV ou seul un SMUR est libre, le clic pré-engage le moyen disponible en attente du binôme ; s'il n'y a aucun moyen libre, une bannière d'avertissement explicite s'affiche sous la carte patient."
+        }
+      ]
+    },
+    {
+      "version": "6.5",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.5 : Durées Dynamiques par Criticité, Ampleur, Commandement par Domaine & Renfort Même Type",
+      "summary": "Adaptation complète de la durée d'intervention de chaque véhicule à la gravité clinique réelle de la victime, à la complexité du sinistre (nombre de véhicules accidentés, nombre de foyers, hostilité FDO), au commandement présent dans le même domaine et au nombre d'engins de même rôle sur place.",
+      "highlights": [
+        {
+          "title": "Durée des secours adaptée à la gravité de la victime",
+          "desc": "Les VSAV, ambulances et SMUR s'adaptent à la criticité réelle : blessé léger / fracture simple (10–18 min au lieu de 72 min), urgence relative modérée (15–25 min), urgence absolue (25–40 min) et arrêt cardiaque / état critique (35–55 min)."
+        },
+        {
+          "title": "Ampleur du sinistre : multi-véhicules, multi-foyers & hostilité",
+          "desc": "Sur les AVP, la désincarcération (VSR/FPTSR) et la sécurité FDO s'allongent selon le nombre de véhicules impliqués ; sur les incendies, la durée et la puissance aux lances tiennent compte du nombre de foyers actifs."
+        },
+        {
+          "title": "Commandement par domaine & renfort même type/rôle sur place",
+          "desc": "Un commandement sur place (VL/VLCG/VPC pour SDIS, VLDSM/PCM pour Médical, CU/CO/VCT pour FDO) réduit la durée (-20 % / -28 %) uniquement pour les véhicules de son domaine ; l'engagement de plusieurs engins du même rôle réduit aussi le temps d'exécution de tous (-22 % à -50 %, dynamiquement dès leur arrivée)."
+        }
+      ]
+    },
+    {
+      "version": "6.4",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.4 : Épuisement Équipage & Usure Mécanique Recalibrés sur le Temps de Jeu",
+      "summary": "Recalibration réaliste de la jauge d'énergie équipage et de l'usure mécanique des véhicules sur le temps de jeu simulé (indexé sur SPEED), remplaçant l'ancienne vidange rapide en secondes réelles (~18 min seulement avant épuisement).",
+      "highlights": [
+        {
+          "title": "Énergie équipage réaliste (~6 h d'intervention continue)",
+          "desc": "La fatigue passe d'une perte fixe de 4,8 %/min à 15 %/heure de jeu sur place (×1,35 en attaque incendie active ou catastrophe COD) et 6 %/heure de jeu en trajet, conservant ~92,5 % après un AVP de 30 min en ×1."
+        },
+        {
+          "title": "Usure mécanique indexée sur la route simulée",
+          "desc": "L'usure des engins en trajet baisse à 12 %/heure de route simulée (~5 %/h avec spécialité Atelier) avec conservation de la précision flottante dans les snapshots multijoueur."
+        },
+        {
+          "title": "Soutien logistique & récupération en caserne préservés",
+          "desc": "Les véhicules de soutien (VSA, VSI, VSSE, PLSSE) continuent de recharger rapidement les équipages sur place (+3 %/s) ainsi que la récupération en caserne (Statut 2)."
+        }
+      ]
+    },
+    {
+      "version": "6.3",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.3 : Fiabilisation des Comptes à Rebours (> 60 min), Attentes Explicites & Dépanneuse DEP",
+      "summary": "Suppression du faux positif affichant « durée indéterminée » sur les véhicules actifs dès 60 minutes d'intervention (vitesse ×1 ou sinistres longs), affichage de la raison exacte pour chaque véritable état d'attente sur place ou à l'hôpital, recalcul correct lors des changements de vitesse au-delà de 60 min et amélioration de la dépanneuse DEP.",
+      "highlights": [
+        {
+          "title": "Comptes à rebours réels au-delà de 60 minutes",
+          "desc": "Les interventions d'une heure ou plus (AVP en temps réel ×1, incendies, grosses opérations) affichent désormais un vrai décompte en heures/minutes/secondes (ex. 1 h 05 min 12 s) avec barre de progression, tout en répondant correctement aux accélérations ×2/×5/×10."
+        },
+        {
+          "title": "Raisons explicites à la place de « durée indéterminée »",
+          "desc": "Chaque véhicule réellement en attente indique précisément pourquoi il patiente (en attente de votre ordre dans l'onglet Radio, en attente d'arrivée ou d'examen SMUR, balisage maintenu jusqu'à libération de la zone, ou en attente des autres moyens engagés)."
+        },
+        {
+          "title": "Dépanneuse DEP recalibrée & libellé métier conservé",
+          "desc": "La dépanneuse (DEP / DUP) bénéficie désormais de la durée d'intervention technique réduite (×0,65 comme VDEP et DEP_PL) et conserve son libellé « Arrimage & remorquage véhicule » au lieu du texte générique réseau/chantier."
+        }
+      ]
+    },
+    {
+      "version": "6.2",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.2 : Occupation Hospitalière Réaliste, Vérification de Places en Mutation & Plan Blanc Manuel",
+      "summary": "Initialisation réaliste de la charge par service hospitalier (50 % à 85 % + fluctuation continue, aucun hôpital vide), vérification stricte des places libres avant tout transfert avec proposition vers les établissements disponibles quand un service est complet, et déclenchement / levée manuelle du Plan Blanc par établissement ou sur tout le département.",
+      "highlights": [
+        {
+          "title": "Occupation réaliste & dynamique des services hospitaliers",
+          "desc": "Chaque service démarre entre 50 % et 85 % d'occupation réelle et fluctue progressivement au fil de la garde (sans jamais vider les hôpitaux ni toucher aux lits de vos patients)."
+        },
+        {
+          "title": "Vérification de place libre & transfert si service saturé",
+          "desc": "Lorsque le service cible est complet, fermé ou absent, la fiche propose automatiquement les hôpitaux les plus proches disposant de vrais lits libres et vérifie leur disponibilité avant de lancer la mutation."
+        },
+        {
+          "title": "Plan Blanc manuel (par hôpital ou départemental)",
+          "desc": "Déclenchez ou levez le Plan Blanc à tout moment depuis l'onglet Hôpitaux ou la fiche carte d'un établissement : ouverture de lits d'urgence supplémentaires et libération de lits par déprogrammation."
+        }
+      ]
+    },
+    {
+      "version": "6.1",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.1 : 17 Services Mod-RMED (UHCD, SMR, CSG, USP), Échelle DMS Réaliste (1 j = 1 h) & CH Falaise",
+      "summary": "Extension de Mod-RMED à 17 services (ajout UHCD, SMR, CSG et USP), recalibrage proportionnel des durées de séjour hospitalières sur l'échelle réaliste 1 jour DMS = 1 heure de jeu à ×5 (ex. 42 j grands brûlés = 42 h), fiabilisation du routage SU ➔ Grands Brûlés et mise à jour des données terrain exactes du CH Falaise (135 lits/box, fermeture CHIR de semaine le week-end ven. 18h ➔ lun. 8h).",
+      "highlights": [
+        {
+          "title": "CH Falaise (données terrain vérifiées · 135 lits/box)",
+          "desc": "Urgences 7 box, UHCD 6 lits, Médecine 48, Pédiatrie 8, SMR 24, CSG 12, CHIR de semaine & ambulatoire 20 (fermée du vendredi 18h au lundi 8h avec basculement automatique en Médecine ou transfert CHU), USP 10 ; sans USIC ni Psychiatrie."
+        },
+        {
+          "title": "Échelle de séjour réaliste (1 jour DMS = 1 heure à ×5)",
+          "desc": "Les séjours suivent fidèlement les DMS nationales (SU 8 min, BLOC 10 min ➔ CHIR, UHCD 48 min, PED 3 h, CHIR 4 h 48, MED 6 h 48, REA 7 h 30, CSG 10 h 30, USP 14 h, PSY 29 h 30, SMR 33 h, BRULES 42 h) en continu même hors-ligne."
+        },
+        {
+          "title": "Mutation SU ➔ BRULES & nouveaux services Mod-RMED",
+          "desc": "Les grands brûlés et pathologies gériatriques/UHCD/SMR/USP déclenchent la proposition de mutation dédiée dès la fin du bilan et de l'imagerie aux Urgences (SU), avec transfert inter-CHU si le service est absent ou fermé le week-end."
+        }
+      ]
+    },
+    {
+      "version": "6.0",
+      "date": "02/12/2026",
+      "title": "BÊTA v6.0 : MAJ Nocturne Hôpitaux Toutes Régions, Cycle Hospitalier Hors-Ligne & Sessions Illimitées",
+      "summary": "Automatisation nocturne de la mise à jour des capacités et services hospitaliers réels (DREES SAE / FINESS) pour toutes les régions et départements, poursuite continue du cycle d'hospitalisation des patients même lorsque personne n'est connecté en session, et suppression de l'expiration des sessions avec suppression strictement réservée au créateur ou à l'administrateur.",
+      "highlights": [
+        {
+          "title": "Mise à jour nocturne automatique des hôpitaux (toutes régions)",
+          "desc": "Chaque nuit à 03h30 (systemd fr112-hosp-update.timer + fr112-gen), les établissements de soins des autres départements sont enrichis et recalibrés automatiquement via les données DREES SAE / FINESS et la calibration nationale sur les 13 services Mod-RMED."
+        },
+        {
+          "title": "Cycle hospitalier poursuivi hors-ligne en session vide",
+          "desc": "Lorsque tous les joueurs ont quitté une session, les appels d'urgence restent en pause sans clôture mais les patients déjà hospitalisés continuent leurs examens aux Urgences (SU) et leur rétablissement en service (y compris BLOC ➔ attente CHIR et attente sortie manuelle à 100 %)."
+        },
+        {
+          "title": "Sessions ouvertes indéfiniment & suppression Créateur/Admin",
+          "desc": "Les sessions ne expirent plus automatiquement (ni après 15 min ni après 24 h) : elles restent ouvertes indéfiniment et seul le joueur qui a initié la session ou un administrateur peut la supprimer."
+        }
+      ]
+    },
+    {
+      "version": "5.9",
+      "date": "02/12/2026",
+      "title": "BÊTA v5.9 : Capacités & Services Réels (FHF/ARS), Parcours BLOC ➔ CHIR & DMS Nationales",
+      "summary": "Mise à niveau réaliste des 28 établissements de soins du Calvados avec leurs vrais services disponibles et nombres exacts de lits (FHF / CHU / cliniques / SMR), ajout du passage post-opératoire obligatoire en Chirurgie (BLOC ➔ CHIR) avant toute sortie, et calibration des durées de séjour sur les DMS nationales (DREES / ATIH).",
+      "highlights": [
+        {
+          "title": "Vrais services & nombres de lits exacts (28 établissements)",
+          "desc": "Capacités et spécialités calées sur les données FHF et établissements (CHU Caen Côte de Nacre 1 244 lits, Clemenceau 414, CH Lisieux 366, CH Aunay-Bayeux 295, CH Vire 114 sans bloc/maternité, CH Falaise 176 sans maternité, Saint-Martin 353, Parc 247, Miséricorde 111 sans maternité, EPSM 335, Baclesse 221, SMR/CRF…)."
+        },
+        {
+          "title": "Parcours post-opératoire obligatoire BLOC ➔ CHIR",
+          "desc": "Tout patient opéré au Bloc Opératoire (BLOC) ne peut plus sortir directement : il passe obligatoirement en statut post-opératoire pour être muté vers Chirurgie (CHIR) et achever sa convalescence avant sortie."
+        },
+        {
+          "title": "Durées Moyennes de Séjour (DMS) nationales DREES / ATIH",
+          "desc": "Les temps de séjour par service sont recalibrés proportionnellement aux DMS nationales (SU ~3 h, PED 3 j, USC/USIC 3,5–3,8 j, MAT 4,4 j, CHIR 4,8 j, MED 6,8 j, REA 7,5 j, PSY 29,5 j, BRULES 42 j) et affichés sur chaque carte et pastille."
+        }
+      ]
+    },
+    {
+      "version": "5.8",
+      "date": "01/12/2026",
+      "title": "BÊTA v5.8 : Fiabilisation Clinique, Garde Anti-RCP Injustifiée & Routage RMED",
+      "summary": "Correction complète de la classification PZC (U01 malaise/douleur abdominale, C01 syndrome coronarien, C02 arrêt cardiaque), suppression des jauges à 3 % et des massages cardiaques proposés au VSAV chez les patients conscients qui respirent (dont femme enceinte avec douleur au ventre), avec auto-réparation des dossiers et routage hospitalier G01 -> MAT / C01 -> USIC.",
+      "highlights": [
+        {
+          "title": "Correction PZC U01 / C01 / C02 & jauge de vie réaliste",
+          "desc": "U01 (malaise, douleur abdominale, femme enceinte…) et C01 (douleur thoracique) ne sont plus confondus avec un arrêt cardiaque à 3 % : seul C02/R01 ou une victime qui ne respire pas (< 5 %) démarre en ACR."
+        },
+        {
+          "title": "Garde absolue anti-RCP & auto-réparation des dossiers",
+          "desc": "Un patient conscient qui respire ne reçoit plus jamais de proposition de réanimation/massage cardiaque (VSAV, SMUR ou actions Alertes Spéciales), même sur dossier préexistant."
+        },
+        {
+          "title": "Routage RMED Maternité/USIC & libellés SMUR < 30 %",
+          "desc": "G01 oriente directement vers la Maternité (MAT), C01 vers l'USIC et C02 vers la Réanimation (REA), tandis que les renforts SMUR hors ACR affichent « Maintien en vie »."
+        }
+      ]
+    },
+    {
+      "version": "5.7",
+      "date": "01/12/2026",
+      "title": "BÊTA v5.7 : Alertes Hôpitaux Pleins & Transports/SOS + Tutoriel Guidé en Session",
+      "summary": "Alerte sonore, toast et bandeau rouge lorsqu'un hôpital ou service est plein à cause de sorties non validées ; alertes immédiates dès qu'une demande de Transport ou SOS Médecins arrive ; et tutoriel interactif en session avec mission test guidée par mode (Automatique, Semi-Automatique, Expert).",
+      "highlights": [
+        {
+          "title": "Alerte Hôpital Plein suite aux sorties non faites",
+          "desc": "Un bandeau rouge urgent, un badge sur l'onglet Hôpitaux, un toast et un bip sonore préviennent dès qu'un établissement ou service est saturé par des patients prêts à sortir, avec filtrage direct sur l'hôpital concerné."
+        },
+        {
+          "title": "Alertes permanentes Transports sanitaires & SOS Médecins",
+          "desc": "Chaque nouvelle demande hors régulation (Transfert CH, Retour domicile, Visite SOS) déclenche un bip, un toast et un bandeau d'action directe avec engagement automatique en 1 clic pour ne plus jamais en manquer."
+        },
+        {
+          "title": "Tutoriel guidé en session & Mission Test multi-modes",
+          "desc": "Affiché au démarrage aux nouveaux comme aux anciens joueurs tant qu'il n'est pas validé (case à cocher « Ne plus afficher »), avec une Mission Test guidée et des instructions détaillées pour Automatique (Assisté), Semi-Automatique et Expert, passable et relançable à tout moment via « 🎓 Tuto »."
+        }
+      ]
+    },
+    {
+      "version": "5.6",
+      "date": "01/12/2026",
+      "title": "BÊTA v5.6 : Mutations Inter-Hôpitaux Synchronisées & Sorties Hospitalières Manuelles",
+      "summary": "Un SMUR ne transporte plus seul lors des mutations inter-hôpitaux (UMH/AR autonome, ou binôme AMB/VSAV + SMUR synchronisé au lieu de prise en charge avant départ), suivi en direct de l'avancement des véhicules sur les cartes patients, et gestion manuelle complète des sorties hospitalières (vérification proche ou transport retour à domicile).",
+      "highlights": [
+        {
+          "title": "Mutations inter-hôpitaux réalistes (AMB/VSAV + SMUR ou UMH/AR autonome)",
+          "desc": "Un SMUR médical seul ne peut pas transporter un patient : il faut engager une Ambulance / VSAV accompagnée d'un SMUR (ou une ambulance SMUR / UMH / AR autonome). Le transfert ne démarre qu'une fois tous les véhicules requis arrivés sur place, et leur avancement en direct s'affiche dans la carte du patient."
+        },
+        {
+          "title": "Sorties hospitalières 100 % manuelles (proche ou transport retour domicile)",
+          "desc": "Les patients ayant terminé leurs soins à 100 % ne sortent plus automatiquement : si le patient ne peut pas rentrer seul, demandez si un proche est disponible pour venir le chercher ou engagez un transport retour à domicile (VSL / AMB / VSAV) en choisissant la méthode de sortie."
+        }
+      ]
+    },
+    {
+      "version": "5.5",
+      "date": "01/12/2026",
+      "title": "BÊTA v5.5 : Navigation Bateaux 100 % sur l'Eau & Recherche/Engagement Libres dans Ressources",
+      "summary": "Routage nautique réaliste empêchant les bateaux de traverser les terres (suivi côtier en Manche, contournement des caps, Canal de Caen, Orne et lacs isolés avec blocage des missions terrestres/bassins non reliés), et accès complet à la recherche/engagement dans Ressources même sans mot-clé ou sans commune.",
+      "highlights": [
+        {
+          "title": "Bateaux exclusivement sur l'eau (anti-traversée du continent)",
+          "desc": "Les navires maritimes (SNSM, GMAR, POLMAR, Bateau-Pompe, VSM, Abeille, Jet-Ski) contournent désormais les côtes et caps en mer ou empruntent le Canal de Caen à la Mer sans jamais couper par la terre ; les embarcations fluviales/lacs restent strictement limitées à leur bassin navigable."
+        },
+        {
+          "title": "Blocage automatique des engagements bateaux hors d'eau",
+          "desc": "Impossible d'envoyer un navire maritime sur un feu terrestre ou sur un lac fermé (et réciproquement d'envoyer un BLS de lac en mer), tant dans Ressources que dans les propositions de crise COD."
+        },
+        {
+          "title": "Recherche et engagement libres dans Ressources même sans mot-clé",
+          "desc": "Ouvrir l'onglet Ressources avant d'avoir choisi un mot-clé ou une commune garde visibles la barre de recherche, les filtres par corps et l'engagement manuel dès qu'un lieu est connu."
+        }
+      ]
+    },
+    {
+      "version": "5.4",
+      "date": "29/11/2026",
+      "title": "BÊTA v5.4 : 13 Services Hospitaliers Mod-RMED & Durées Réalistes aux Urgences / Services",
+      "summary": "Ajout de tous les services hospitaliers manquants (Bloc Opératoire, Chirurgie, Médecine Générale, Pédiatrie/Néonatologie, Maternité, Psychiatrie et Grands Brûlés en plus de SU/SAUV/REA/USIC/USC/TECH) et calibration réaliste du temps d'examen aux Urgences (SU) ainsi que du rétablissement en service de mutation.",
+      "highlights": [
+        {
+          "title": "13 services hospitaliers Mod-RMED complets",
+          "desc": "Les établissements disposent désormais de capacités réalistes selon leur profil (CHU, CH, cliniques, EPSM, SMR) : Bloc Opératoire (BLOC), Chirurgie/Ortho (CHIR), Médecine (MED), Pédiatrie (PED), Maternité (MAT), Psychiatrie (PSY), Grands Brûlés (BRULES), SU, SAUV, REA, USIC, USC et TECH (+1 lit à 500 €)."
+        },
+        {
+          "title": "Routage clinique & extensions bâtiments dédiées",
+          "desc": "Orientation automatique selon l'âge et la pathologie (enfant -> PED, hémorragie/plaie grave -> BLOC, traumatologie -> CHIR, accouchement -> MAT, intoxication/malaise -> MED, brûlures graves -> BRULES, psychiatrie -> PSY) avec nouvelles extensions d'établissements."
+        },
+        {
+          "title": "Temps réalistes aux Urgences (SU) & rétablissement progressif",
+          "desc": "Les examens et imageries aux Urgences durent désormais de 1 min 15 s à 2 min 45 s et la guérison en service spécialisé s'échelonne de 2 min à 6 min (avec affichage minutes/secondes), sans sortie instantanée."
+        }
+      ]
+    },
+    {
+      "version": "5.3",
+      "date": "29/11/2026",
+      "title": "BÊTA v5.3 : MCE Guidé par Téléphone, Suspension Décès Pendant l'Appel & Délais ACR Réalistes",
+      "summary": "Correction des décès prématurés d'ACR pendant la prise d'appel et ajout du guidage complet du massage cardiaque par téléphone (MCE étapes 1/3, 2/3, 3/3 et texte libre) qui maintient la victime en vie avec bonus (+15 pts / +150 €) jusqu'à l'arrivée des secours.",
+      "highlights": [
+        {
+          "title": "Guidage massage cardiaque (MCE) au téléphone en 3 étapes",
+          "desc": "Dès que la victime ne respire plus, les consignes prioritaires (allongement plan dur, compressions thoraciques 100-120/min, recherche DAE) et les ordres libres lancent le MCE témoin avec +15 pts / +150 € et maintien en vie prolongé."
+        },
+        {
+          "title": "Aucune perte de vie pendant l'appel téléphonique",
+          "desc": "Tant que l'opérateur est encore en ligne avec l'appelant (ou avant engagement), aucune dégradation ni décès ACR ne se déclenche prématurément."
+        },
+        {
+          "title": "Délais ACR réalistes & correction double comptage dtAsSec",
+          "desc": "Suppression du double comptage sur tick, ralentissement du no-flow dès qu'un secours est en route (4 min abandonné / > 11 min avec engin en route, > 20 min sous MCE témoin)."
+        }
+      ]
+    },
+    {
+      "version": "5.2",
+      "date": "29/11/2026",
+      "title": "BÊTA v5.2 : Transportable dès 30 % & Bilan Complet / Imagerie aux Urgences (SU) avant Mutation",
+      "summary": "Nouveau parcours hospitalier complet aux Urgences (SU) avec temps d'examen dédié, imagerie médicale prescrite selon la pathologie (Scanner, ECG/ETT, Radio, Écho FAST) et proposition automatique du service cible une fois les résultats rendus ; en pré-hospitalier, toute victime devient transportable dès 30 % après médicalisation SMUR (soins de base + transport dès > 50 %) pour finir ses soins à l'hôpital.",
+      "highlights": [
+        {
+          "title": "Bilan complet + Imagerie & temps d'examen aux Urgences (SU)",
+          "desc": "Chaque patient admis passe par un temps de bilan clinique et d'imagerie (Scanner, ECG/ETT, Radio, Écho) avant de débloquer les résultats et la proposition du service de mutation (REA, USIC, SAUV, TECH, USC ou poursuite SU)."
+        },
+        {
+          "title": "Seuil transportable dès 30 % & demande SMUR automatique < 30 %",
+          "desc": "Sous 30 %, seul le maintien en vie est assuré sur place avec demande de SMUR obligatoire ; dès 30 % (ou reprise SMUR ≥ 30 %), la victime est évacuable vers l'hôpital qui termine les soins."
+        },
+        {
+          "title": "Victimes > 50 % : soins de base & transport direct hôpital",
+          "desc": "Au-dessus de 50 %, le VSAV réalise les soins de base sans gonfler la jauge ni bloquer le transport vers le SAU d'accueil."
+        }
+      ]
+    },
+    {
+      "version": "5.1",
+      "date": "29/11/2026",
+      "title": "BÊTA v5.1 : Correctifs Jauge Santé, Demande SMUR < 25 % & Blocage Transport < 20 %",
+      "summary": "Équilibrage clinique complet de la gestion des victimes : demande automatique et déterministe du SMUR dès l'arrivée ou au bilan radio pour toute victime sous 25 %, interdiction stricte aux VSAV/ambulances de faire remonter la jauge sans SMUR ou de transporter un patient sous 20 % (maintien en vie seul en attendant l'équipe médicale), et décélération réaliste de la perte de santé en vitesse recommandée (×5).",
+      "highlights": [
+        {
+          "title": "Demande de SMUR obligatoire sous 25 % dès l'arrivée",
+          "desc": "Tout VSAV ou ambulance arrivant sur une victime à moins de 25 % déclenche désormais automatiquement la demande de renfort SMUR et l'affiche en bilan radio / Mode Expert."
+        },
+        {
+          "title": "Maintien en vie seul par VSAV & blocage strict < 20 %",
+          "desc": "Sans SMUR sur place, le VSAV maintient la victime sans jamais faire grimper sa jauge et reste bloqué à l'évacuation tant que la jauge est sous 20 % et que le SMUR n'a pas médicalisé le patient."
+        },
+        {
+          "title": "Dégradation calibrée en vitesse recommandée (×5)",
+          "desc": "Ralentissement réaliste de la baisse de jauge sans secours en vitesse ×5 et classification P2 cohérente des intoxications CO conscientes."
+        }
+      ]
+    },
+    {
+      "version": "5.0",
+      "date": "29/11/2026",
+      "title": "BÊTA v5.0 : +12 Nouveaux Véhicules & Engins Spécialisés + 8 Nouvelles Missions & Crises adaptées",
+      "summary": "La flotte s'enrichit de 12 nouveaux engins français avec sprites PNG 3/4 transparents unifiés (VMA Panther 12 000 L, Chenillette Neige/Avalanche, Échelle Combinée EPC 32m, Moto-Pompe Grand Débit V_POMP_GD, Berce Carburant BERCE_CARB, UMDH Décontamination Hospitalière, AR Néonatale, Avion Sanitaire EVASAN, SUGE SNCF, Vedette Sonar Gendarmerie V_SONAR, Fourgon Atténuateur TMA DIR et Citerne Eau Potable), accompagnés de 4 alertes régulières, 4 missions exclusives Boutique (39 missions spécialisées au total), nouvelles actions Alertes Spéciales et adaptation des catastrophes COD.",
+      "highlights": [
+        {
+          "title": "6 engins de départ supplémentaires & 6 unités spécialisées en Boutique (222 véhicules / 223 types)",
+          "desc": "Déploiement dès le départ d'EPC 32m, AR Néonatale, SUGE SNCF, Vedette Sonar Gendarmerie, Fourgon TMA autoroutier et Citerne Eau Potable dans les 101 départements, plus 6 renforts Boutique : VMA Panther 12 000 L, Chenillette Avalanche, Moto-Pompe Grand Débit, Berce Carburant, UMDH Hospitalière et Avion Sanitaire EVASAN."
+        },
+        {
+          "title": "8 nouvelles interventions : 4 alertes du quotidien + 4 missions Boutique",
+          "desc": "Sûreté en gare SNCF (SUGE), véhicule immergé au sonar (V_SONAR), balisage express TMA sur voie rapide, rupture d'eau potable communale, plus 4 missions Boutique : crash aéroport Panther VMA, avalanche Chenillette, décontamination SAU UMDH et pont sanitaire Avion EVASAN."
+        },
+        {
+          "title": "Actions Alertes Spéciales & Cellule de Crise COD enrichies",
+          "desc": "Chaque engin dispose de sa jauge d'eau/alimentation, ses vitesses/étapes dédiées, son maintien balisage/FDO et son intégration dans les 16 catastrophes majeures COD."
+        }
+      ]
+    },
+    {
+      "version": "4.9",
+      "date": "29/11/2026",
+      "title": "BÊTA v4.9 : VCD Drone routier, Jauge Santé & Arrêt Cardiaque (ACR / SMUR / DCD) et Mutations Hospitalières SU",
+      "summary": "Mise à jour majeure de réalisme opérationnel et médical : le drone décolle désormais depuis son Véhicule de Commandement Drone (VCD sur route) arrivé sur zone ; chaque victime possède une jauge de santé individuelle (< 50 % en détresse absolue, jamais 100 % avant l'hôpital) qui chute si l'on tarde, bascule en arrêt cardiaque (< 5 %) exigeant une réanimation puis l'intervention et >= 20 % du SMUR pour transporter (ou décès -> IML si la réanimation échoue) ; et les hôpitaux accueillent les patients aux Urgences (SU) avant mutation manuelle vers le service adapté.",
+      "highlights": [
+        {
+          "title": "Véhicule de Commandement Drone (VCD) routier & déploiement aérien sur zone",
+          "desc": "Le VCD se déplace par la route à 92 km/h avec son sprite VDRONE dédié, puis déploie l'hélicoptère drone thermique en orbite animée autour de l'intervention une fois arrivé sur place."
+        },
+        {
+          "title": "Jauge de santé individuelle, Arrêt Cardiaque (< 5 %), Maintien SMUR (>= 20 %) & Protocole Décès",
+          "desc": "Chaque victime a sa propre jauge (< 50 % en UA) stabilisable sans atteindre 100 % sur le terrain. Tout retard ou aggravation < 5 % provoque un arrêt cardiaque imposant réanimation immédiate et demande SMUR obligatoire : transport interdit sous 20 % ou sans SMUR, et risque de décès (DCD -> PF·IML) si la réanimation échoue."
+        },
+        {
+          "title": "Urgences (SU) & Mutations manuelles vers les services hospitaliers",
+          "desc": "Chaque patient déposé entre aux Urgences (SU) dans Hôpitaux et sur la carte, puis peut être muté manuellement vers SAUV, TECH, USC, REA ou USIC (bonus +150 € / +10 pts si adapté) jusqu'à guérison à 100 % et sortie."
+        }
+      ]
+    },
+    {
+      "version": "4.8",
+      "date": "29/11/2026",
+      "title": "BÊTA v4.8 : Refonte complète du Tutoriel Interactif en 12 étapes",
+      "summary": "Réécriture complète du Centre de Formation sur la page d'accueil afin d'intégrer l'ensemble des nouveautés jusqu'à la v4.7 : 3 modes (Assisté, Semi-Automatique +15 %, Expert), Carte plein cadre & Mobile/Fold, 155 actions Alertes Spéciales, Info-bulle live 400 ms, Incendie dynamique & Citerne auto, Multi-dépanneuses vers garage & Signalisation maintenue, Mod-RMED hospitalier, Navettes maritimes Mer ↔ Côte, 16 catastrophes COD, 210 véhicules (35 missions Boutique), Reset Admin et une nouvelle Étape 12 dédiée au Hub ⭐ Opérations, Bâtiments Évolutifs & Mode Histoire.",
+      "highlights": [
+        {
+          "title": "Guide opérationnel interactif en 12 étapes avec navigation Précédent / Suivant",
+          "desc": "Ajout des boutons ⬅ Étape précédente / Étape suivante ➡ avec indicateur Étape X / 12 et création de l'Étape 12 dédiée à ⭐ Opérations, Bâtiments Évolutifs (tous types), Atelier Mécanique (20 000 €), Groupements, Pass 10 paliers et Mode Histoire."
+        },
+        {
+          "title": "Couverture complète des mécaniques récentes (v3.2 à v4.7)",
+          "desc": "Documentation claire du Mode Semi-Automatique (+15 % pts), info-bulle live au survol (400 ms), bouton Fermer Mobile/Fold, Camion-Grue GRUE, DEP/DEP_PL vers le garage le plus proche, signalisation maintenue, 35 missions Boutique, 210 véhicules PNG 3/4, 16 catastrophes (dont 4 maritimes) et outils Admin 0 pénalité."
+        },
+        {
+          "title": "Historique des versions regroupé dans un volet dépliable",
+          "desc": "Toutes les notes de version depuis BÊTA v4.8 jusqu'à v0.73 restent accessibles dans un bloc dépliable propre sous la carte 4 sans surcharger la lecture du tutoriel."
+        }
+      ]
+    },
+    {
+      "version": "4.7",
+      "date": "29/11/2026",
+      "title": "BÊTA v4.7 : +31 Véhicules & Engins spécialisés réels + 20 Nouvelles Missions & Crises adaptées",
+      "summary": "Ajout de 31 nouveaux véhicules réels français (sprites PNG 3/4 unifiés) sur tous les corps — SDIS (VSAV Bariatrique, VEX, VCH Chenillé, EPA 42m, PCC FDF, VPRO, Pelleteuse USAR, VCOM), SAMU & Associatifs (SMUR Pédiatrique, SMUR Moto, VPSP, UMM PCA, Véhicule Sang EFS), Forces de l'Ordre & Armées (Centaure, Canon à Eau PN, Douanes, Sentinelle, Police Équestre, Voiture-Radar, Cyno Explosifs), Maritime & Aérien (Remorqueur Abeille, Jet-Ski Sauvetage, Aéroglisseur, Hélico Caïman MN NH90, Avion Surmar) et Services Publics / Rail (Dépanneuse PL, SNCF Réseau Caténaire, Fourrière, Élagueuse, Groupe Électrogène, Capture Animale) — accompagnés de 12 alertes régulières, 8 missions spécialisées Boutique et l'adaptation des 16 catastrophes COD.",
+      "highlights": [
+        {
+          "title": "16 nouveaux véhicules de départ & 15 unités spécialisées en Boutique (210 engins / 211 types)",
+          "desc": "Chaque corps reçoit ses engins emblématiques avec sprite 3/4 transparent dédié, actions Alertes Spéciales, vitesses, jauge d'eau et remorquage poids lourds DEP_PL jusqu'au garage le plus proche."
+        },
+        {
+          "title": "20 nouvelles interventions : 12 alertes du quotidien + 8 missions spécialisées Boutique",
+          "desc": "Relevage bariatrique, urgence néonatale, bâchage tempête, secours bande des 300 m, caténaire SNCF, Vigipirate Sentinelle, crue extrême VEX, incendie IGH EPA 42m, éboulement Pelleteuse USAR, Plan Blanc UMM/EFS et sauvetage hauturier Abeille / Caïman."
+        },
+        {
+          "title": "Cellule de Crise du Préfet enrichie sur terre, en montagne, sur rail et en mer",
+          "desc": "Les 16 catastrophes COD acceptent désormais les nouveaux moyens spécialisés adaptés à leur environnement (terre/rail/montagne pour les crises terrestres ; Abeille, Caïman MN, Surmar, Aéroglisseur et Jet-Ski pour les crises maritimes)."
+        }
+      ]
+    },
+    {
+      "version": "4.6",
+      "date": "29/11/2026",
+      "title": "BÊTA v4.6 : Info-bulle d'action véhicule en direct & bouton Fermer Mobile / Fold",
+      "summary": "Survoler ou toucher un véhicule dans « Interventions actives » (et sur toute pastille engin) affiche désormais en direct son statut, sa mission ou action en cours, le décompte et sa barre de progression, la citerne d'eau ou les attentes radio/Expert ; correction également du bouton « ✕ Fermer » qui disparaissait sur les popups en version mobile et téléphone pliant (Z Fold / Pixel Fold).",
+      "highlights": [
+        {
+          "title": "Action véhicule en direct au survol (Interventions actives & pastilles)",
+          "desc": "Dans la fenêtre « Interventions actives », passer la souris (ou toucher sur écran tactile) sur n'importe quel véhicule affiche son statut exact, l'opération ou le trajet en cours avec compte à rebours actualisé toutes les 400 ms, distance restante, jauge d'eau, panne ou attente d'ordre CTA/radio."
+        },
+        {
+          "title": "Bouton « ✕ Fermer » restauré sur Mobile & Fold (toutes les popups)",
+          "desc": "Sur les écrans mobiles et pliants (≤ 900 px), l'en-tête sticky des fenêtres opérationnelles et des popups modales reste toujours visible avec un bouton « ✕ Fermer » non rogné ramenant directement à la carte, et la fiche détaillée carte passe au-dessus de la barre inférieure."
+        },
+        {
+          "title": "Cartes « Interventions actives » plus lisibles",
+          "desc": "Les boutons « Voir sur la carte », « Engins » et « Ouvrir la fiche » se replient proprement sans jamais dépasser du cadre des cartes."
+        }
+      ]
+    },
+    {
+      "version": "4.5",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.5 : Navettes maritimes, Fin des blocages hôpital/balisage, Multi-dépanneuses, Camion-Grue & Mode Semi-Automatique",
+      "summary": "Correction complète des navettes maritimes SNSM/BLS/DRAGON sur interventions normales (ramenée sur côte + rappel VSAV autorisé tant que la victime est au large), résolution définitive des ambulances bloquées aux urgences (Statut 8), remorquage multi-véhicules vers le garage le plus proche avec maintien strict des véhicules de signalisation, ajout du Camion-Grue Lourd Services Publics (GRUE) et lancement du nouveau Mode Semi-Automatique.",
+      "highlights": [
+        {
+          "title": "Navettes maritimes SNSM / Nautiques & déblocage VSAV",
+          "desc": "Sur intervention en mer ou sur plan d'eau, les unités maritimes et aériennes (SNSM, BLS, VSM, Bateau-Pompe, GMAR, BFL, SAV, DRAGON…) ramènent physiquement les victimes au point de débarquement côtier avant prise en charge ; un VSAV à terre n'est plus bloqué en caserne tant que la victime est encore au large."
+        },
+        {
+          "title": "Fin des blocages hôpital (Statut 8), Multi-dépanneuses & Signalisation",
+          "desc": "Les ambulances et transports aux urgences se libèrent proprement en fin de transmission hospitalière ; les accidents multi-véhicules engagent plusieurs dépanneuses qui acheminent les épaves vers le garage le plus proche (Statut 7/8) avant retour à leur base ; et les véhicules de signalisation (DIRNO/DIR/VBAL/VTUBAL) restent en sécurité tant qu'un véhicule accidenté ou un engin de secours est actif."
+        },
+        {
+          "title": "Camion-Grue Lourd (GRUE) & Mode Semi-Automatique",
+          "desc": "Nouveau véhicule GRUE dans les Services Publics (relevage poids lourds, décombres, wagons, conteneurs, catastrophes et boutique) et nouveau Mode Semi-Automatique (+15 % pts) entre Assisté et Expert : la fiche 112 se remplit toute seule mais la gestion des véhicules reste intégralement en Mode Expert."
+        }
+      ]
+    },
+    {
+      "version": "4.4",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.4 : Évolutions pour tous les types de bâtiments & sélection automatique depuis la carte",
+      "summary": "La gestion des évolutions ne se limite plus aux casernes : hôpitaux, bases SMUR, ambulances, police / gendarmerie / PM, bases maritimes, services publics, tribunaux et prisons disposent de leurs propres évolutions, et un clic sur un bâtiment de la carte le sélectionne automatiquement dans l'onglet Bâtiments & Évolutions.",
+      "highlights": [
+        {
+          "title": "Tous les types de bâtiments dans la gestion des évolutions",
+          "desc": "L'onglet « 🏢 Bâtiments & Évolutions » liste désormais tous les bâtiments du département (plus aucune limite de 18 casernes) avec des filtres par type : casernes SDIS, hôpitaux, SAMU / SMUR, ambulances, police / gendarmerie / PM, bases maritimes, services publics, tribunaux et prisons."
+        },
+        {
+          "title": "Des évolutions adaptées à chaque type de bâtiment",
+          "desc": "Hôpitaux : héliport, extension déchoquage / réanimation, module Plan Blanc, plateau technique, cellule CUMP (lits réellement ajoutés). Police : atelier, cellule OPJ / PTS, brigade d'intervention, maintien d'ordre, garde à vue. Prisons : quartier haute sécurité, extension d'aile, UCSA (places et tension réellement modifiées). Plus des évolutions dédiées pour SMUR, ambulances, bases maritimes, services publics et tribunaux."
+        },
+        {
+          "title": "Clic sur la carte = bâtiment sélectionné automatiquement",
+          "desc": "Cliquer sur une caserne, un hôpital, un commissariat, une base maritime, un tribunal ou une prison sélectionne ce bâtiment dans les évolutions, et un bouton « 🏗️ Évolutions de ce bâtiment » dans sa fiche ouvre directement la bonne page."
+        }
+      ]
+    },
+    {
+      "version": "4.3",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.3 : Accès Direct Engins sur Interventions, Remise à Zéro Propre & Outils Reset Admin",
+      "summary": "Ajout d'un bouton direct « 🚒 Engins » sur chaque carte dans « Interventions en cours » pour afficher immédiatement les véhicules engagés sur ce dossier, remise à zéro générale des expériences (XP, grades, médailles, score, Pass, Histoire, casernes) et des achats (budget remis à 25 000 € et flotte personnalisée réinitialisée) pour repartir sur une base saine, et ajout de boutons de réinitialisation réservés aux Administrateurs (profil test Admin, par joueur ou tous les joueurs).",
+      "highlights": [
+        {
+          "title": "Bouton direct « 🚒 Engins » dans Interventions en cours",
+          "desc": "Chaque fiche d'intervention active dans l'onglet Interventions en cours dispose désormais d'un bouton direct « 🚒 Engins (N) » ouvrant immédiatement l'onglet Ressources filtré sur les seuls véhicules engagés sur cette intervention."
+        },
+        {
+          "title": "Nouveau départ à zéro pour tous les opérateurs (XP, scores & achats)",
+          "desc": "Lors du déploiement BÊTA v4.3, toutes les progressions (score, interventions traitées, XP, grades, médailles, Pass Opérations, Mode Histoire, casernes évolutives, lits Mod-RMED) et les achats de flotte sont proprement réinitialisés (budget remis à 25 000 €) tout en conservant vos comptes et mots de passe."
+        },
+        {
+          "title": "Boutons Admin de réinitialisation à zéro pour vos tests",
+          "desc": "Depuis « 🔧 Véhicules bloqués » et « 👥 Gestion des comptes », les administrateurs peuvent désormais remettre à zéro en un clic leur propre profil de test, un compte précis ou l'ensemble des joueurs (score 0, XP 0, budget 25 000 € et 0 véhicule acheté)."
+        }
+      ]
+    },
+    {
+      "version": "4.2",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.2 : Mode Histoire Cohérent (Côte/Port/Axe), Vagues ICM Crues & Filtre Intervention dans Ressources",
+      "summary": "Correction complète des scénarios et de la géolocalisation du Mode Histoire (lancement immédiat sur la fiche avec fermeture automatique de la popup, codes opérationnels 100 % exacts sans bascule hors sujet, adresses réelles côtières/portuaires/autoroutières/rurales et code postal assorti), ajout de la vague Météo ICM Crues (« flood ») et ajout dans l'onglet Ressources d'un filtre par intervention et d'un badge cliquable indiquant l'intervention de chaque véhicule engagé.",
+      "highlights": [
+        {
+          "title": "Mode Histoire fiable, localisé sur le vrai terrain & focalisé au démarrage",
+          "desc": "Cliquer sur « Démarrer l'opération » ferme désormais la fenêtre du Hub, ouvre et centre directement l'intervention scénarisée avec son briefing appelant et réutilise l'intervention ouverte sans doublon. Toutes les étapes des 5 campagnes utilisent de vrais codes d'alerte et de vraies zones géographiques cohérentes (communes littorales comme Ouistreham pour « Tempête sur le Littoral », bassins portuaires, autoroutes ou communes rurales) avec adresse et code postal adaptés."
+        },
+        {
+          "title": "Vagues Météo ICM Crues (« flood ») & ouverture directe sur le secteur",
+          "desc": "Le bouton « Crues » déclenche désormais réellement la vague d'inondations/pompages avec adresses et bilans complets, en ouvrant immédiatement la première intervention générée sur la carte."
+        },
+        {
+          "title": "Filtre par intervention & affichage du nom d'intervention dans Ressources",
+          "desc": "La barre de l'onglet Ressources permet maintenant de filtrer par intervention en cours (ou d'afficher tous les engins engagés toutes missions confondues) et affiche directement sous chaque engin engagé un badge cliquable « #ID · Motif (Commune) » même sans filtre actif."
+        }
+      ]
+    },
+    {
+      "version": "4.1",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.1 : Carte Plein Cadre, Barre Basse Épurée 1 Ligne & Grandes Popups Opérationnelles",
+      "summary": "Refonte ergonomique complète de l'interface de régulation : affichage carte plein cadre au-dessus d'une barre de navigation sur une seule ligne (7 onglets essentiels + menu déroulant « ⋯ Plus » vers le haut), ouverture des dossiers d'intervention et des onglets dans une grande fenêtre popup modale (ou épinglable en 1 clic sous la carte), et nouveau Inspecteur Carte grand format affichant 100 % des détails et actions au clic sur toute caserne, hôpital (services RMED inclus), prison, tribunal ou véhicule.",
+      "highlights": [
+        {
+          "title": "Carte plein cadre & barre d'onglets épurée sur 1 seule ligne",
+          "desc": "Fin du découpage texte sur plusieurs lignes dans le bandeau inférieur : la carte occupe toute la hauteur disponible et la barre du bas réunit les 7 vues principales (Interventions, Ressources, Engins, Radio, Hôpitaux, Flotte, Opérations) avec un menu « ⋯ Plus » pour les vues secondaires et leurs alertes en direct."
+        },
+        {
+          "title": "Grandes popups centrées par intervention & bouton 📌 Épingler en bas",
+          "desc": "Cliquer sur un onglet ou sur une intervention ouvre une grande fenêtre modale lisible et aérée (~90 % de l'écran) avec accès rapide Suivi / Ressources / Engins / Radio / Hôpitaux, fermeture instantanée (✕, clic extérieur ou Échap) et option 📌 Épingler en bas pour retrouver l'affichage divisé classique si souhaité."
+        },
+        {
+          "title": "Fiche détaillée grand format au clic sur caserne, hôpital, prison, tribunal ou véhicule",
+          "desc": "Au clic sur n'importe quel marqueur de la carte, une fiche modale complète remplace l'ancienne bulle tronquée : liste intégrale des véhicules de la caserne avec boutons Engager / Suivre / +1 Garage / Atelier, grille complète Mod-RMED des hôpitaux (+1 lit 500 €), registre complet des détenus et audiences, et pilotage direct des engins."
+        }
+      ]
+    },
+    {
+      "version": "4.0",
+      "date": "28/11/2026",
+      "title": "BÊTA v4.0 : Édition Intégrale Alertes Spéciales & Audit Fiabilité Complet",
+      "summary": "Mise à jour majeure alignant First Responder 112 France sur l'ensemble des mécaniques de simulation d'Alertes Spéciales (Mod-RMED hospitalier avec X-A-B-C-D-E, SGA configurable, chaîne de commandement COS, attelages & porte-cellules VPCE, casernes évolutives avec Atelier mécanique à 20 000 € et fatigue des équipages, niveaux d'hostilité FDO gradués & pannes mécaniques, vagues météo ICM & zones blanches VSAT, Groupements, Mode Opérations sans délai, Bourse d'échanges, Pass Opérations 10 paliers et Mode Histoire en 5 campagnes) tout en corrigeant l'ensemble des anomalies recensées en BÊTA v3.8.",
+      "highlights": [
+        {
+          "title": "Mod-RMED Hospitalier, Bilan Dynamique X-A-B-C-D-E & SGA Configurable",
+          "desc": "Chaque centre hospitalier gère désormais 6 services spécialisés (SU, SAUV, TECH, USC, REA, USIC) avec ajout de +1 lit pour 500 € et transferts inter-hospitaliers automatiques SMUR/AMB en cas de saturation ; le bilan clinique X-A-B-C-D-E fait évoluer les constantes et les PV % en direct ; enfin, le nouveau SGA configurable permet de personnaliser les départs-types par motif et de déclencher en 1 clic vos propres colonnes nommées."
+        },
+        {
+          "title": "Commandement COS, Porte-Cellules VPCE/Remorques, Bâtiments Évolutifs & Aléas",
+          "desc": "Déploiement de la chaîne de commandement COS (VLCG, VLCC, VLDSM/PCM, CU/CG/CO avec bonus +20 % efficacité et +25 pts), attelages automatiques VPCE+Cellules et Tracteur+Remorques, casernes à XP/niveaux/places de garage et 7 spécialités dont l'Atelier Mécanique (20 000 € réparant gratuitement les avaries mécaniques), jauge d'énergie équipages rechargée sur place par VSA/VSI/VSSE/PLSSE, niveaux d'hostilité FDO gradués, vagues météo ICM (4 appels corrélés) et zones blanches radio résolues par VSAT/rSAT/VPC."
+        },
+        {
+          "title": "Groupements Coopératifs, Bourse d'Échanges, Pass Opérations (10 paliers), Mode Histoire & Audit v3.8",
+          "desc": "Nouvel onglet « ⭐ Opérations & Groupement » réunissant les Groupements synchronisés serveur (missions coopératives multi-vagues, Mode Opérations sans délai de trajet), la Bourse d'échanges (0 % de taxe interne / 10 % externe), le Pass Opérations à 10 paliers avec quêtes quotidiennes/hebdomadaires, 5 campagnes scénarisées en Mode Histoire, et l'audit complet de fiabilité v3.8 (détachement, extinction incendie, navettes maritimes Mer ↔ Côte, enquêtes FLUV/GMAR, session/hôte IA et flotte persistante)."
+        }
+      ]
+    },
+    {
+      "version": "3.8",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.8 : Navettes Mer ↔ Côte sur Catastrophes Maritimes & Rattachement exact au CHU de Caen (PCM SAMU)",
+      "summary": "Ajout des véritables navettes aller-retour Mer ↔ Côte sur les catastrophes maritimes (après embarquement des victimes au large, les bateaux et hélicoptères rallient physiquement le quai/PMA côtier pour les débarquer en sécurité puis repartent automatiquement sur le site de la catastrophe poursuivre les recherches), et correction du rattachement géographique des moyens spécialisés SAMU 14 (PCM SAMU Caen, HéliSMUR, UMH, CUMP, VL DSM, IML Caen) qui partent désormais exactement du CHU Caen Côte de Nacre au lieu de Bayeux.",
+      "highlights": [
+        {
+          "title": "Navettes réelles Mer ↔ Côte sur les catastrophes maritimes (Débarquement & Reprise des recherches)",
+          "desc": "Sur les catastrophes maritimes (Feu paquebot, Naufrage ferry, Marée noire, Cargo chimique), seuls les navires (SNSM 4 places, Bateau-Pompe 3 places, BLS / VSM / POLMAR / GMAR / BFL 2 places) et hélicoptères (DRAGON / HéliSMUR / Héli Gend 2 places) peuvent secourir les victimes au large. Une fois les victimes embarquées, l'engin fait physiquement l'aller vers le Quai / PMA côtier (tracé cyan en direct, bouton 🎯 Suivre et barre de progression dans la Fiche Catastrophe), débarque les victimes en sécurité pour l'examen SMUR/PMA à terre, puis repart automatiquement sur le site de la catastrophe en mer pour poursuivre les recherches et récupérer la vague suivante."
+        },
+        {
+          "title": "PCM SAMU Caen, HéliSMUR, UMH, CUMP & VL DSM rattachés au CHU de Caen",
+          "desc": "Dans le Calvados, la recherche du premier SMUR sélectionnait SMUR Bayeux (1er de la liste) au lieu du CHU de Caen. Tous les moyens spécialisés SAMU 14 (PCM SAMU CAEN, HÉLICO SMUR CAEN, UMH SAMU CAEN, CUMP SAMU CAEN, VL DSM SAMU CAEN et Pompes Funèbres IML Caen) partent et rentrent désormais exactement au « SMUR / SAMU 14 - CHU Caen » (CHU Côte de Nacre)."
+        },
+        {
+          "title": "Rattachement exact au chef-lieu pour tous les moyens spécialisés (101 départements)",
+          "desc": "Généralisation du rattachement prioritaire au CHU et aux bases du chef-lieu dans tous les départements français : la Nacelle Enedis Caen, l'Hydrocureuse Caen et les unités spécialisées Gendarmerie de Caen (EDSR Motos, VRI, PSIG, Cyno, VBMO/VMO, OPJ) partent également de leurs bases réelles de Caen au lieu de Bayeux."
+        }
+      ]
+    },
+    {
+      "version": "3.7",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.7 : 4 Nouvelles Catastrophes Maritimes (Feu Paquebot, Marée Noire POLMAR, Naufrage Ferry, Conteneurs Toxiques) & Cohérence Lieux / Bâtiments",
+      "summary": "Ajout de 4 grandes catastrophes maritimes en Cellule de Crise Préfectorale (16 plans majeurs au total) avec scènes aériennes photoréalistes animées en direct, double déploiement Mer (bateaux & hélicoptères au large) + Quai/PMA Portuaire (véhicules terrestres sur route), bilans radio nautiques et enquêtes judiciaires maritimes BEA-Mer/GMAR ; correction de la cohérence du type de bâtiment des appels (une chute dans une salle de bain ou à domicile ne peut plus jamais se dérouler dans un bâtiment d'entreprise ou un commerce).",
+      "highlights": [
+        {
+          "title": "4 nouvelles catastrophes maritimes en Cellule de Crise (ORSEC Maritime & Plan POLMAR)",
+          "desc": "Déclenchables par le Préfet / Préfet Maritime (en aléatoire sur tous les départements côtiers ou à la demande depuis le sélecteur COD) : 🚢 Incendie sur paquebot de croisière en mer (28–100 victimes, Plan Blanc, attaque Bateau-Pompe, SNSM, VSM, DRAGON & PMA portuaire), 🛢️ Marée noire majeure / Naufrage pétrolier (Plan POLMAR Mer & Terre, navires POLMAR, barrages flottants, HYDROC & fermeture plages), ⛴️ Naufrage / Collision de ferry en mer (24–95 victimes, repêchage massif SNSM/BLS, hélitreuillage DRAGON, hypothermies VSM/SMUR) et ☣️ Cargo chimique en avarie / Perte de conteneurs toxiques (ORSEC Maritime NRBC, rideau d'eau Bateau-Pompe, caractérisation POLMAR/CMIC et confinement portuaire)."
+        },
+        {
+          "title": "Double déploiement réaliste Mer + Quai / PMA Portuaire & Enquêtes BEA-Mer / GMAR",
+          "desc": "Chaque catastrophe maritime associe une zone au large (où convergent directement sur l'eau les bateaux SNSM, BATEAU-POMPE, POLMAR, VSM, BLS, GMAR et les hélicoptères DRAGON / HéliSMUR) et un Quai / PMA Portuaire à terre (affiché sur la carte par liaison maritime pointillée) où les véhicules routiers (VPC, PCM, SMUR, VSAV, AMB, Police/Gendarmerie/PM, HYDROC, CUMP) rejoignent normalement par la route. Les 4 crises incluent leurs enquêtes judiciaires d'origine post-catastrophe (GMAR / OPJ / MOBILAB)."
+        },
+        {
+          "title": "Correction de la cohérence des types de bâtiments (ex : chute dans la salle de bain)",
+          "desc": "Analyse automatique du scénario d'appel (scripté comme IA) et blocage des POI commerciaux pour les situations domestiques : toute urgence se déroulant dans une salle de bain, chambre, cuisine, salon, chez soi ou en famille est désormais strictement rattachée à un logement (maison individuelle plain-pied, maison à étages ou immeuble d'habitation, avec étage cohérent) et ne peut plus jamais être annoncée comme un bâtiment d'entreprise ou un commerce."
+        }
+      ]
+    },
+    {
+      "version": "3.6",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.6 : Onglet Admin « 🔧 Véhicules bloqués » (0 pénalité) & Correction du retour caserne Dépanneuse / Engins en Mode Expert",
+      "summary": "Correction du blocage empêchant une dépanneuse (DEP) ou un véhicule technique/FDO en Mode Expert de cliquer sur « ✅ Mission terminée · Retour caserne » en fin d'action, et ajout d'un bouton en barre supérieure + onglet dédié « 🔧 Véhicules bloqués » réservé aux Administrateurs permettant de mettre fin à la mission de n'importe quel véhicule bloqué ou de le remettre immédiatement disponible en caserne sans aucune pénalité pour le joueur.",
+      "highlights": [
+        {
+          "title": "Correction du bouton « ✅ Mission terminée · Retour caserne » (Dépanneuse DEP & Mode Expert)",
+          "desc": "En Mode Expert, lorsqu'une dépanneuse (DEP) ou un véhicule non-sanitaire a terminé son action sur place (étape « 4 Action terminée »), le clic sur « ✅ Mission terminée · Retour caserne » libère désormais immédiatement le véhicule en Statut 1 vers sa caserne/garage sans jamais être bloqué par l'état des victimes ou d'anciens drapeaux de renfort. Si un engin est légitimement retenu (ex: VSAV attendant la fin de l'examen médical SMUR), un bandeau explicite indique la raison avec un bouton de déblocage."
+        },
+        {
+          "title": "Nouvel onglet & bouton en haut « 🔧 Véhicules bloqués » pour l'Admin",
+          "desc": "Ajout d'un bouton direct « 🔧 Véhicules bloqués » dans la barre supérieure et d'un onglet dédié pour les Administrateurs (ainsi qu'un bouton rapide « ✅ Fin mission » sur chaque ligne de l'onglet Engins engagés). Il détecte automatiquement les véhicules bloqués ou en attente prolongée, affiche le diagnostic précis et permet de terminer la mission en retour normal (Statut 1), de remettre l'engin disponible immédiatement en caserne (Statut 2), ou de clôturer proprement l'intervention."
+        },
+        {
+          "title": "Garantie 100 % Sans Pénalité pour le joueur",
+          "desc": "L'utilisation de l'outil Admin « 🔧 Véhicules bloqués » ne retire aucun point ni aucun euro, ne casse jamais la série (streak), n'incrémente aucun appel manqué et conserve le véhicule dans le bilan de l'intervention afin que le joueur touche 100 % des points et de la récompense financière à la clôture."
+        }
+      ]
+    },
+    {
+      "version": "3.5",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.5 : Flotte Nautique & Maritime Complète (POLMAR, Bateau-Pompe, BLS, Vedette SMUR, Brigade Fluviale) & Correction des Renforts en Mer",
+      "summary": "Ajout de 5 nouveaux bateaux spécialisés avec sprites PNG 3/4 dédiés (Navire Anti-Pollution & NRBC POLMAR, Bateau-Pompe Incendie BATEAU_POMPE, Semi-Rigide de Sauvetage BLS SAV, Vedette Sanitaire Médicalisée SAMU VSM et Vedette Brigade Fluviale FDO BFL) déployés dans les ports, lacs et rivières du Calvados et des 101 départements, et correction définitive des demandes radio en mer qui sollicitent désormais exclusivement des moyens nautiques (ex: navire POLMAR au lieu de camions routiers HYDROC / CMIC).",
+      "highlights": [
+        {
+          "title": "5 nouveaux bateaux spécialisés Mer, Lacs & Rivières (7 navires au total avec sprites PNG 3/4)",
+          "desc": "Déploiement de la flotte nautique complète aux côtés des vedettes SNSM et GMAR : Navire Anti-Pollution & NRBC (POLMAR · barrages flottants, écrémage d'hydrocarbures & caractérisation chimique), Bateau-Pompe Incendie (BATEAU_POMPE · canons eau/mousse haut débit par pompage direct & épuisement voie d'eau), Bateau Léger de Sauvetage SDIS (BLS · semi-rigide plongeurs SAV pour lacs, rivières & littoral), Vedette Sanitaire Médicalisée SAMU/SMUR (VSM · médicalisation & évacuation sur l'eau) et Vedette Brigade Fluviale FDO (BFL · police des lacs, rivières & jet-skis)."
+        },
+        {
+          "title": "Fini les blocages HYDROC / CMIC en mer : renforts radio 100 % nautiques",
+          "desc": "Sur toute intervention maritime ou nautique (pollution maritime, navire en détresse, sauvetage en mer, lac ou rivière), les bilans radio (scriptés comme IA) ne demandent plus jamais de camions routiers impossibles à envoyer en mer : toute demande anti-pollution ou chimique (HYDROC, CMIC, VDEP, CeLP) engage et valide désormais le navire POLMAR, les feux/voies d'eau en mer sollicitent le BATEAU_POMPE et les urgences médicales en mer la Vedette SMUR (VSM)."
+        },
+        {
+          "title": "Bases Maritimes & Nautiques sur la carte et dans les 101 départements",
+          "desc": "Nouvelles bases nautiques sur la carte (Bases Maritimes POLMAR & SAMU d'Ouistreham, Honfleur et Port-en-Bessin, Bases Nautiques SDIS & Brigades Fluviales sur le Canal/Orne à Caen, le Lac de Pont-l'Évêque, Clécy et le Lac de la Dathée à Vire), navigation directe sur l'eau sans routage routier, actions officielles Alertes Spéciales et achat en Boutique dans tous les départements côtiers comme intérieurs."
+        }
+      ]
+    },
+    {
+      "version": "3.4",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.4 : Intégration complète de la Police Municipale (PM) & Commissariat de Dives-sur-Mer / Brigades Côte Fleurie",
+      "summary": "Ajout intégral de la Police Municipale (nouveau type d'engin PM avec sprite PNG 3/4 dédié, icône carte spécifique, actions Alertes Spéciales et achat en Boutique) dans le Calvados (18 postes communaux) et les 101 départements français, ainsi que l'ajout du véritable Commissariat de Police Nationale de Dives-sur-Mer (13 avenue Secrétan, couvrant Dives-sur-Mer, Cabourg et Houlgate) et des brigades de Gendarmerie de Dozulé et Merville-Franceville.",
+      "highlights": [
+        {
+          "title": "Police Municipale (PM) sur la carte, en intervention et dans les 101 départements",
+          "desc": "Nouveau corps de proximité Police Municipale (PM) avec livrée et sprite PNG 3/4 dédié, marqueurs carte dédiés (🛡️ bleu cyan), 18 postes et 25 patrouilles dans le Calvados (Caen, Dives-sur-Mer, Cabourg, Houlgate, Villers-sur-Mer, Ouistreham, Deauville, Trouville, Honfleur, Lisieux, Bayeux, Falaise, Vire, Hérouville, Mondeville, Ifs, Courseulles, Douvres), déploiement automatique dans tous les autres départements et achat possible en Boutique (12 000 €)."
+        },
+        {
+          "title": "Commissariat de Dives-sur-Mer & Brigades de Gendarmerie Côte Fleurie / Pays d'Auge",
+          "desc": "Ajout du véritable Commissariat de Police Nationale de Dives-sur-Mer (13 avenue Secrétan, 24h/24, 2 patrouilles PAM couvrant Dives-sur-Mer, Cabourg et Houlgate) ainsi que des Brigades de Gendarmerie de Dozulé et de Merville-Franceville-Plage pour combler le maillage littoral du Calvados."
+        },
+        {
+          "title": "Rôle opérationnel réaliste (proximité, circulation, tapage, primo-intervention)",
+          "desc": "La Police Municipale intervient en proximité sur le tapage, les dégradations, la régulation de circulation, les contrôles vitesse et le bouclage de périmètre (y compris en Cellule de Crise), avec ses actions officielles Alertes Spéciales en Mode Expert et Mode Assisté ainsi que ses bilans radio dédiés."
+        }
+      ]
+    },
+    {
+      "version": "3.3",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.3 : Cohérence victimes sur violences & renforts Police/VSAV/SMUR, et maintien strict du VSAV jusqu'à la fin de l'examen médical SMUR",
+      "summary": "Correction de deux bugs critiques en régulation opérationnelle : lorsqu'un équipage de Police/Gendarmerie (ou son bilan radio IA) demande un renfort VSAV/SMUR sur violences conjugales ou agression, une victime réelle avec constantes est systématiquement prise en charge par le VSAV à son arrivée (fini les bilans « sans victime » incohérents) ; et tout VSAV/ambulance ayant demandé un renfort SMUR reste désormais strictement bloqué sur place (en Mode Assisté comme en Mode Expert) jusqu'à ce que le médecin SMUR ait réellement terminé son examen médical du patient.",
+      "highlights": [
+        {
+          "title": "Cohérence victime Police / VSAV / SMUR (violences conjugales & renforts sanitaires)",
+          "desc": "Dès qu'un renfort VSAV ou SMUR est demandé par la Police/Gendarmerie (en mode scripté ou via un bilan radio IA) ou qu'un vecteur sanitaire est engagé sur violences conjugales, vol avec violence, rixe ou tentative d'homicide, une victime réelle est garantie dans le dossier d'intervention avec bilan lésionnel et constantes vitales cohérents : le VSAV ne répond plus jamais « personne sur place, situation reconnue sans victime »."
+        },
+        {
+          "title": "Verrouillage strict du VSAV jusqu'à la fin de l'examen médical SMUR (Assisté & Expert)",
+          "desc": "Un VSAV ou une ambulance ayant sollicité un renfort SMUR (ou auprès duquel un SMUR examine le patient) ne peut plus ni demander l'hôpital ni partir en évacuation tant que le médecin SMUR n'est pas arrivé ET n'a pas terminé son examen médical complet sur place — en Mode Assisté comme en Mode Expert (et même si l'hôpital a déjà été pré-renseigné), sauf refus explicite de la demande SMUR par la régulation."
+        }
+      ]
+    },
+    {
+      "version": "3.2",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.2 : Catalogue intégral des Actions Alertes Spéciales (Expert/Assisté), Incendie dynamique & Citerne d'eau auto, SMUR/Ambulances séparés & Recherche floue",
+      "summary": "Intégration complète des 125+ actions officielles du Wiki Alertes Spéciales (demandées étape par étape en Mode Expert et exécutées automatiquement en Mode Assisté), ajout d'un véritable moteur d'incendie (niveau 1 à 5, nombre de foyers, intensité en direct, consommation des citernes d'eau/mousse et navette automatique de remplissage à la caserne la plus proche), séparation nette des SMUR et des Ambulances privées dans les Ressources et ajout d'une barre de recherche tolérante aux fautes de frappe (ex: « vsas » ➔ VSAV) triée par distance.",
+      "highlights": [
+        {
+          "title": "Toutes les actions officielles Alertes Spéciales (Mode Expert manuel / Mode Assisté auto)",
+          "desc": "Intégration des actions métier du Wiki Alertes Spéciales pour chaque corps (Reconnaissance, Extinction LDV 500 / Lance Canon / FDF / Mousse / MEA / Aérienne / Robot, Alimentation, Déblais, Balisage, Désincarcération, Examen X-A-B-C-D-E, Médicalisation, Réanimer, Damage Control, Interpellations I/II/III, Anti-émeutes, NRBC, Sauvetage aquatique…). En Mode Expert, chaque véhicule qui arrive sur place vous demande quelle action exécuter selon la situation et l'étape ; en Mode Assisté, ces actions s'enchaînent automatiquement."
+        },
+        {
+          "title": "Incendie dynamique (Niveau, Foyers, Intensité) & Réapprovisionnement d'eau automatique",
+          "desc": "Chaque intervention incendie affiche son niveau (1 à 5), le nombre de foyers actifs, son intensité en direct (0–100 %) et le nombre d'engins conseillés. Plus vous engagez de moyens incendie, plus le feu diminue vite ! Les camions porteurs d'eau/mousse voient leur jauge descendre en temps réel (réduite de 60 % avec alimentation hydraulique) et, lorsqu'une citerne atteint 0 L, l'engin repart automatiquement se recharger à la caserne la plus proche puis revient attaquer le feu dès qu'il est plein si l'incendie n'est pas encore éteint."
+        },
+        {
+          "title": "Séparation SMUR / Ambulances privées & Barre de recherche véhicule floue par distance",
+          "desc": "Dans les onglets Ressources et Engins engagés, les unités SMUR / SAMU 15 (SMUR, UMH, AR, HéliSMUR, PCM…) sont désormais séparées des Ambulances privées (AMB/ATSU, VSL, PF). Une barre de recherche intelligente tolérante aux fautes de frappe (ex : taper « vsas » affiche tous les VSAV disponibles) liste instantanément les véhicules correspondants avec leur distance exacte et leur temps de trajet vers l'intervention."
+        }
+      ]
+    },
+    {
+      "version": "3.1",
+      "date": "22/11/2026",
+      "title": "BÊTA v3.1 : Rythme réel des catastrophes réglable, Interventions Mer / Lacs / Rivières & Mise en pause auto des sessions",
+      "summary": "Correction de la cadence des catastrophes en Cellule de Crise (désormais en minutes réelles avec 90 min par défaut et boutons rapides Manuel / Rare / Normal / Soutenu), renforcement massif des interventions en mer, sur lacs et sur rivières (+2 nouveaux motifs nautiques disponibles dans tous les départements), et mise en pause automatique de toute session lorsque le dernier opérateur quitte — conservant toutes les interventions en cours sans jamais les clôturer (reprise exacte jusqu'à 24 h).",
+      "highlights": [
+        {
+          "title": "Rythme réel des catastrophes en Cellule de Crise (fini les 2 crises par heure !)",
+          "desc": "L'intervalle des catastrophes préféctorales est désormais compté en minutes réelles (et non plus divisé par la vitesse x5/x10), passe à 90 min réelles par défaut (~1 crise toutes les 1 h 30 après au moins 3 interventions traitées) et repart bien à zéro à la clôture de chaque crise. Réglez-le en 1 clic dans ⚙ Paramètres (préréglages Manuel / Rare 2 h / Normal 1 h 30 / Soutenu 45 min) ou directement dans l'onglet 🏛️ Cellule de Crise."
+        },
+        {
+          "title": "Interventions régulières en mer, sur les lacs et sur les rivières",
+          "desc": "Forte revalorisation des appels maritimes (Sauvetage en mer SNSM, Navire en détresse, Contrôle maritime GMAR, Pollution maritime) et aquatiques (Noyade), dotation garantie d'un engin SAV dans tous les départements, et ajout de 2 nouvelles missions sur les plans d'eau intérieurs (Embarcation à la dérive sur lac/rivière et Contrôle nautique FDO / police fluviale avec enquête possible) disponibles dans les 101 départements."
+        },
+        {
+          "title": "Mise en pause automatique lorsque le dernier joueur quitte la session (reprise exacte 24 h)",
+          "desc": "Dès que le dernier opérateur quitte une session ouverte (retour Accueil ou fermeture de l'onglet), la simulation se met automatiquement en pause et fige l'état exact côté client et serveur : aucune intervention en cours n'est clôturée et aucun appel n'expire. À la réouverture (jusqu'à 24 h plus tard), tous les chronomètres sont recalés et vous reprenez exactement là où vous en étiez !"
+        }
+      ]
+    },
+    {
+      "version": "3.0",
+      "date": "21/11/2026",
+      "title": "BÊTA v3.0 : Tutoriel interactif 11 étapes, Flotte & Budget (€) rattachés au joueur, 27 Missions débloquées par achat & Dernière connexion",
+      "summary": "Passage en BÊTA v3.0 avec refonte complète du Tutoriel & Guide Opérationnel en 11 étapes interactives (ajout des volets Cellule de Crise COD Préfet et Boutique 179 véhicules / Économie € / Météo en direct), rattachement permanent de la trésorerie (€) et des véhicules achetés au compte joueur (conservés hors session et entre départements), 27 missions spécialisées débloquées strictement par achat, et affichage du jour et de la date de dernière connexion dans la gestion des comptes.",
+      "highlights": [
+        {
+          "title": "Tutoriel & Guide Opérationnel complet en 11 étapes interactives (BÊTA v3.0)",
+          "desc": "Mise à jour intégrale du tutoriel avec l'Étape 10 dédiée à la Cellule de Crise Préfectorale (12 catastrophes en vidéo HD 720p, colonnes ORSEC en 3 phases, examen individuel au PMA, Plan Blanc, protocole DCD ➔ IML et enquête d'origine) et l'Étape 11 dédiée à la Boutique de 179 véhicules/cellules/remorques, à l'économie en €, aux 27 missions débloquées par achat et à la météo en direct, ainsi que la gestion complète des prisons et émeutes ERIS à l'Étape 8."
+        },
+        {
+          "title": "Trésorerie (€) et véhicules achetés rattachés au compte joueur",
+          "desc": "Votre solde en €, votre journal budgétaire et tous vos véhicules achetés sont sauvegardés directement sur votre profil joueur (local + serveur) : quitter, fermer ou changer de session (ou de département) ne vous fait jamais perdre ni votre argent ni votre flotte achetée."
+        },
+        {
+          "title": "Jour, date et heure de dernière connexion dans « Gérer les comptes »",
+          "desc": "La gestion des comptes affiche désormais le jour de la semaine, la date complète et l'heure de la dernière connexion de chaque joueur (ex. Samedi 21/11/2026 à 17h25 ● En ligne), mis à jour automatiquement en temps réel à chaque activité."
+        }
+      ]
+    },
+    {
+      "version": "2.20",
+      "date": "21/11/2026",
+      "title": "27 missions spécialisées Alertes Spéciales & Déblocage strict par achat de véhicule",
+      "summary": "Ajout de 21 nouveaux types de missions dédiés à l'ensemble des véhicules, aéronefs, cellules et remorques Alertes Spéciales (soit 27 missions spécialisées couvrant 100 % des 116 nouveaux engins de la Boutique), avec verrouillage strict : aucune mission spécialisée n'est jamais proposée tant que le véhicule correspondant n'a pas été acheté dans votre flotte.",
+      "highlights": [
+        {
+          "title": "Déblocage strict selon votre flotte achetée (jamais de mission sans l'engin)",
+          "desc": "Le tirage des appels et la liste des motifs vérifient en permanence votre flotte locale : si vous n'avez pas encore acheté le véhicule, la cellule ou la remorque requis (SSLIA, NRBC/CeRAD, CeLP, USAR/CeSD, Lorry ferroviaire, VRAN/VLRV, ULS/Quads, ERIS, VIS, VID, VSL, bombardiers d'eau…), la mission correspondante n'est jamais proposée."
+        },
+        {
+          "title": "27 missions dédiées couvrant 100 % des 116 nouveaux engins de la Boutique",
+          "desc": "Ajout de 21 nouveaux motifs réalistes (Feu de massif pare-feu/génie FDF, Incident aéronef sur piste SSLIA, Feu en tunnel/parking souterrain, Sauvetage grande hauteur > 25 m, Incident radiologique CeRAD, Pollution rivière aux hydrocarbures CeLP, Feu de ferme sans borne incendie, Effondrement lourd USAR, Désincarcération poids lourd, Secours sur voie ferrée Lorry, Risque animalier/vétérinaire VRAN/VLRV, Secours hors-piste/zone blanche, Détresse SSSM/AR, Transport assis VSL, Sinistre longue durée logistique, Feu rural isolé, Opération tactique blindée FDO, Barriérage CRS/GM, Enquête subaquatique VIS, Déminage FDO VID et Patrouille zone piétonne) en plus des 6 missions spécialisées existantes, avec prime budgétaire dédiée (+900 € à +2 600 €)."
+        },
+        {
+          "title": "Indication des missions débloquées, dotation auto & achats rattachés au compte joueur",
+          "desc": "Votre trésorerie (€), votre journal budgétaire et tous vos véhicules achetés sont désormais rattachés directement à votre compte joueur (synchronisés localement et sur le serveur) : quitter, fermer ou changer de session (ou de département) ne vous fait jamais perdre ni votre argent ni vos véhicules achetés. Chaque carte Boutique affiche les missions débloquées (🎯 Débloque / ✅ Missions actives) et votre engin acheté est proposé automatiquement dans le départ réflexe."
+        }
+      ]
+    },
+    {
+      "version": "2.19",
+      "date": "21/11/2026",
+      "title": "179 sprites PNG 3/4 unifiés, Catalogue intégral Alertes Spéciales & Anti-répétition des noms d'appelants",
+      "summary": "Uniformisation graphique totale de tous les véhicules, aéronefs, remorques et cellules au même format PNG 3/4 isométrique (179 sprites transparents, fin du rendu SVG plat), ajout de l'intégralité du catalogue officiel d'Alertes Spéciales (179 engins, remorques et cellules sur les 6 catégories avec recherche instantanée en Boutique et intégration missions/crises/Mode Expert), et refonte complète du générateur d'identités pour supprimer définitivement la répétition des noms d'appelants (modes Scripté et IA).",
+      "highlights": [
+        {
+          "title": "100 % des engins au même format PNG 3/4 haute fidélité (179 sprites)",
+          "desc": "Tous les véhicules, avions, hélicoptères, remorques et cellules utilisent désormais le même format de sprite PNG 3/4 isométrique détouré (fini les silhouettes SVG plates sur les remorques ou nouveaux véhicules)."
+        },
+        {
+          "title": "Catalogue intégral du Wiki Alertes Spéciales dans la Boutique (179 engins + recherche)",
+          "desc": "Ajout de l'ensemble des 6 catégories officielles d'Alertes Spéciales : Incendies & Secours (ABE, CCFL, CCFM, CCFP, CCFS 8000/13000, CCFU, CCRL, CCRM, CCRMSR, CCGC, FPTGP, DA, FDGP, CLOG, VLOG, COGEFFO, VFT, VIM, VIML, MAH, VLCM, FSD, VPCE, VPCEG, PSE, VPI, VLI, VRM, V-NOVI, VARE, VAT, VBAL, VEC, VELD, VIMP, VLCG, VLCC, VLTT SP, VLRV, VSAT, VSI, VSN, VSRL, VSRS, VRAN, VIRT, VTP + toutes les 26 cellules/remorques CeCI à ULS), Forces de l'Ordre (PVP, VCT, VBC, VAAT, VA INT, VID, VIS, CG, CO, CU, TC/TV/TM PN, UTIL GN, VLTT PN, VR, VSA, rBP, TT GN/PN, VQUAD GN/PN), Urgences Médicales (PLSSE, VSSE, AR, VLM, UMH, PCM, CUMP, VL DSM, rSSE), Transports Privés (ATSU, VSL, PF), Services Techniques (FEI, DUP, Nacelle, Util Élec/Gaz/Eau + Voirie) et Sécurité Civile (Canadair, Dash, Dragon, TRACTO, UFR, VDIP, VTMR), avec barre de recherche instantanée en Boutique et intégration complète dans les missions, catastrophes et Mode Expert."
+        },
+        {
+          "title": "Correction définitive de la répétition des noms d'appelants (Scripté & IA)",
+          "desc": "Base élargie à 80 prénoms masculins, 80 prénoms féminins et 120 noms de famille français uniques avec mémoire roulante anti-doublon (35 prénoms / 45 noms / 80 identités complètes) et verrouillage strict de l'identité imposée aux modèles IA (Gemini / Ollama) pour éliminer les répétitions « Jean Dupont » ou noms récurrents."
+        }
+      ]
+    },
+    {
+      "version": "2.18",
+      "date": "21/11/2026",
+      "title": "Économie (€), Boutique 40 véhicules & remorques, Gestion des Prisons, Actions Expert, HUD Alertes Spéciales & Météo en direct",
+      "summary": "Correction des libellés Police Statut 7/8 (Transport suspect / Transfèrement détenu), ajout d'une économie opérationnelle (€) et d'une boutique de 40 véhicules, avions (Drone, Canadair, Dash-8, HBE) et remorques/cellules affectables à vos casernes, gestion complète des places en prison (Basse/Haute sécurité, transferts, agrandissement et émeutes ERIS), actions tactiques dédiées en Mode Expert, barre de bord opérationnelle inspirée d'Alertes Spéciales et météo en direct sur votre département.",
+      "highlights": [
+        {
+          "title": "Correctif Police / Justice Statut 7 & 8 (Transport suspect / Transfèrement détenu)",
+          "desc": "Les véhicules de Police, Gendarmerie et Administration Pénitentiaire affichent désormais « Transport suspect », « Transfèrement détenu », « Arrivé Tribunal » ou « Arrivé prison » (et « Transport funéraire IML » pour les Pompes Funèbres, « Escorte officielle VIP » pour les escortes COD) au lieu de « Transport patient » sur la carte, la radio et les tableaux."
+        },
+        {
+          "title": "Économie (€) & Boutique de 40 véhicules, aériens et remorques/cellules",
+          "desc": "Chaque intervention réussie, enquête, écrou, défi de garde et catastrophe crédite votre trésorerie (25 000 € au départ) pour acheter dans l'onglet « 🛒 Flotte & Budget » (ou directement depuis une caserne sur la carte) des renforts, Drone thermique, Canadair CL-415, Dash-8 Q400, HBE, BEA, Robot Colossus, CMIC, VPL, Bus PMA, BAC, ERIS, TP Pénitentiaire et remorques/cellules (MPR, rVEN, EMB, CeEMUL, CeRCH, CeSD, CeNOVI, CeREV, rSSE), réaffectables ou revendables (100 % si 0 mission, 50 % au-delà), avec 6 nouvelles missions adaptées."
+        },
+        {
+          "title": "Gestion des places en prison, quartiers de sécurité, transferts & émeutes ERIS",
+          "desc": "Chaque prison dispose désormais de places Basse & Haute sécurité, de détenus avec fin de peine en direct, d'un indicateur de tension, d'un choix de prison avant transfert, du reclassement Haute sécurité, de transferts inter-prisons, d'agrandissements (+4 places pour 12 000 €) et d'émeutes pénitentiaires à maîtriser avec l'ERIS ou les FDO."
+        },
+        {
+          "title": "Actions tactiques (Mode Expert uniquement), HUD Alertes Spéciales & Météo en direct",
+          "desc": "En Mode Expert uniquement, les nouveaux engins et remorques disposent d'ordres tactiques dédiés (reconnaissance thermique drone, largage 6 000 L Canadair, retardant Dash-8, tapis mousse, pompage, ventilation, décontamination NRBC, anti-émeute ERIS… +150 € bonus). Une barre de bord en bas d'écran (Appels, XP, Budget, Météo, bouton SGA clignotant, Boutique, Prisons, Défis) et la météo en direct du département complètent la console."
+        }
+      ]
+    },
+    {
+      "version": "2.17",
+      "date": "21/11/2026",
+      "title": "Suivi en cours d'évacuation, Dragon Sécurité Civile, Pompes Funèbres IML (DCD) & Relais SMUR généralisé",
+      "summary": "Ajout d'un onglet dédié « En cours d'évacuation » dans la Fiche Catastrophe avec temps de trajet en direct et bouton « Suivre » le véhicule, engagement réel de l'hélicoptère DRAGON sur les catastrophes et UA critiques, prise en charge réaliste des victimes décédées (DCD) par réquisition Pompes Funèbres vers l'IML / Chambre mortuaire du CHU, et alignement complet du relais transport SMUR sans double bilan sur les missions classiques.",
+      "highlights": [
+        {
+          "title": "Onglet « En cours d'évacuation » + temps de trajet & suivi véhicule",
+          "desc": "Un nouvel onglet dédié liste en direct les victimes en transit vers l'hôpital (ou l'IML) avec le véhicule engagé, le temps restant estimé, la distance, la barre de progression et un bouton « 🎯 Suivre » pour centrer et suivre le véhicule sur la carte."
+        },
+        {
+          "title": "Engagement dédié de l'hélicoptère DRAGON Sécurité Civile",
+          "desc": "DRAGON dispose désormais de son propre créneau aérien sur les catastrophes majeures (aux côtés d'HéliSMUR) et est priorisé en temps d'arrivée réel (ETA) pour les évacuations d'Urgence Absolue (UA)."
+        },
+        {
+          "title": "Prise en charge des victimes décédées (DCD) : Réquisition Pompes Funèbres ➔ IML",
+          "desc": "Conformément au protocole français (jamais de transport DCD en VSAV/SAMU), un onglet « 🕊 DCD » et des boutons de réquisition judiciaire mobilisent un Fourgon Mortuaire (PF · IML) vers l'Institut Médico-Légal / Chambre mortuaire du CHU, suivi en direct sur la carte."
+        },
+        {
+          "title": "Zéro double bilan SMUR sur les missions classiques aussi",
+          "desc": "Dès qu'un SMUR, UMH, HéliSMUR ou PCM est sur place sur une mission basique, les VSAV et ambulances basculent immédiatement en relais transport direct (choix d'hôpital sans bilan secouriste en Mode Expert, relais court sans double bilan en Mode Assisté), y compris quand le SMUR arrive après le VSAV."
+        }
+      ]
+    },
+    {
+      "version": "2.16",
+      "date": "21/11/2026",
+      "title": "Relais transport direct VSAV / Ambulances auprès du PC SMUR & PMA en catastrophe",
+      "summary": "Lorsqu'un PC Médical (PCM/PMA) ou une équipe SMUR est déjà sur place sur une catastrophe ou une intervention, les VSAV et ambulances n'imposent plus de nouveau bilan secouriste ni de chronomètre d'attente de 22 min : ils demandent directement l'orientation transport (en Mode Expert) ou passent immédiatement prêts à évacuer au PMA.",
+      "highlights": [
+        {
+          "title": "Zéro double bilan secouriste en Cellule de Crise",
+          "desc": "Sur une catastrophe avec PC Médical (PCM), VLDSM, SMUR, UMH ou HéliSMUR sur zone, chaque VSAV ou ambulance arrivant en renfort évacuation passe directement en relais PMA/SMUR sans proposer « Bilan & premiers soins » ni relancer un bilan de 22 min."
+        },
+        {
+          "title": "Demande directe d'évacuation hospitalière en Mode Expert",
+          "desc": "Dès son arrivée auprès du PC SMUR / SMUR (sur catastrophe comme sur intervention classique), le VSAV ou l'ambulance propose immédiatement les hôpitaux adaptés pour évacuer la victime déjà bilantée (ou l'intégration directe en noria PMA si les examens médicaux sont encore en cours)."
+        },
+        {
+          "title": "Bascule automatique dès l'arrivée du PC SMUR / SMUR",
+          "desc": "Si un VSAV était arrivé avant le PC Médical ou le SMUR, l'arrivée de l'équipe médicale fait automatiquement basculer le VSAV en relais transport direct sans attendre la fin du bilan secouriste."
+        }
+      ]
+    },
+    {
+      "version": "2.15",
+      "date": "21/11/2026",
+      "title": "12 vraies vidéos HD de catastrophes & 10 sessions simultanées",
+      "summary": "La Cellule de Crise Préfectorale passe à de véritables flux vidéo HD MP4 avec son immersif pour les 12 catastrophes majeures (finit les images animées !), et le serveur multijoueur passe de 3 à 10 sessions simultanées avec suivi de charge en temps réel.",
+      "highlights": [
+        {
+          "title": "12 vraies vidéos HD immersives pour les catastrophes (COD)",
+          "desc": "Chaque catastrophe préfectorale (déraillement TER, attentat, tempête rouge, inondation, manifestation, escorte VIP, crash aérien, SEVESO, épidémie NRBC, effondrement d'immeuble, méga-feu de forêt et carambolage autoroutier) diffuse désormais une véritable vidéo HD 720p MP4 avec son d'intervention, contrôles lecture/son/plein écran et bandeau d'alerte COD en surimpression."
+        },
+        {
+          "title": "Montée en charge : jusqu'à 10 sessions simultanées",
+          "desc": "La limite de salles multijoueur simultanées passe de 3 à 10 sessions, avec un plafond mémoire systemd porté à 1 Go et une télémétrie en direct (/api/health : sessions actives, joueurs en ligne, consommation RAM) pour suivre la tenue en charge du serveur."
+        },
+        {
+          "title": "Streaming vidéo optimisé PWA & Nginx",
+          "desc": "Le Service Worker laisse passer les flux MP4/WebM et requêtes HTTP Range (206 Partial Content) directement depuis Nginx, et la politique CSP autorise nativement le streaming média local."
+        }
+      ]
+    },
+    {
+      "version": "2.14",
+      "date": "21/11/2026",
+      "title": "Grand correctif sécurité, multijoueur, gameplay, performances & PWA",
+      "summary": "Suite à un audit complet de l'ensemble du jeu et du serveur, la BÊTA v2.14 corrige l'intégralité des failles de sécurité critiques, fiabilise le multijoueur et les crises, élimine les spoilers du Mode Expert, accélère la carte et l'interface, répare le mode hors-ligne PWA et unifie l'horloge logique de simulation.",
+      "highlights": [
+        {
+          "title": "Sécurité serveur, comptes, XSS & lanceur Windows",
+          "desc": "Blocage des tentatives d'escalade Admin et de contournement email à l'inscription, protection anti-crash timingSafeEqual et try/catch global, authentification stricte des routes multijoueur, jetons hachés SHA-256 avec expiration 90 j, rate-limit X-Real-IP, anti-SSRF relais LLM/SMTP, échappement XSS complet, clé Gemini retirée de l'URL et sécurisation du lanceur Windows."
+        },
+        {
+          "title": "Multijoueur & Gameplay sans blocages ni spoilers",
+          "desc": "Conservation des tracés routiers OSRM chez les invités, changement d'hôte (takeover) sans rejeu historique, reprise automatique après veille (410 poste_perdu), libération propre des lits/victimes sur rappel d'engin, fin des deadlocks Crises/VIP/Plan Blanc, déblocage réel de la médaille Sang-froid P1, bots IA actifs sur transports/SOS et suppression des spoilers en Mode Expert."
+        },
+        {
+          "title": "Performances carte/DOM, PWA hors-ligne & données corrigées",
+          "desc": "Popups Cellule de Crise / VIP stables sans fermeture toutes les secondes, suppression des reflows souris et re-rendus ressources, PWA hors-ligne fonctionnelle (scripts dynamiques, départements et Leaflet mis en cache), AMB SMUR reclassées en UMH de transport, coordonnées de Clécy et codes postaux corrigés."
+        },
+        {
+          "title": "Architecture unifiée & Déploiement Proxmox durci",
+          "desc": "Horloge logique simNow() et compensation du temps au rechargement de sauvegarde, suppression des XHR synchrones bloquantes, flush propre sur SIGTERM, durcissement install.sh (CSP, X-Real-IP, timeout 75s), systemd, setup-smtp.sh et génération atomique des départements."
+        }
+      ]
+    },
+    {
+      "version": "2.13",
+      "date": "19/11/2026",
+      "title": "Alerte email création de compte, temps de jeu, joueurs en ligne & sécurité sessions",
+      "summary": "Les administrateurs reçoivent désormais un email automatique à chaque création de compte, la Gestion des comptes affiche le temps de jeu cumulé de chaque opérateur, la page d'accueil liste les joueurs en ligne en direct et la liste des sessions affiche le créateur ainsi que les utilisateurs encore connectés pour éviter toute fermeture accidentelle.",
+      "highlights": [
+        {
+          "title": "Notification email administrateur à chaque inscription",
+          "desc": "Dès qu'un nouveau compte opérateur est créé, les administrateurs reçoivent un récapitulatif complet par email (pseudo, email, rôle, date et mode de création)."
+        },
+        {
+          "title": "Temps de jeu suivi et affiché dans Gestion des comptes & Mon profil",
+          "desc": "Le temps de jeu actif en régulation est comptabilisé automatiquement, synchronisé entre appareils et visible pour chaque opérateur ainsi qu'en cumul global dans l'administration."
+        },
+        {
+          "title": "Joueurs en ligne sur l'accueil & protection des sessions ouvertes",
+          "desc": "La page d'accueil affiche en direct les joueurs connectés (accueil, solo ou session partagée), et chaque session indique qui l'a ouverte, combien d'opérateurs y sont connectés et avertit explicitement avant toute fermeture s'il reste du monde en ligne."
+        }
+      ]
+    },
+    {
+      "version": "2.12",
+      "date": "18/11/2026",
+      "title": "Recherche de rue fiable en Mode Expert & vraies rues BAN par commune",
+      "summary": "Correction de l'autocomplétion des rues en Mode Expert et ancrage automatique des appels sur les vraies rues de la commune (BAN / OpenStreetMap) afin qu'aucune rue hors sujet ne remplace votre saisie ni ne soit inventée.",
+      "highlights": [
+        {
+          "title": "Autocomplétion filtrée sur les mots distinctifs de la voie",
+          "desc": "Saisir une voie comme « rue de la fontaine » ne remplit plus la liste avec des rues sans rapport partageant uniquement « rue / de / la » ; si la voie est absente de la Base Adresse Nationale, une option claire permet de valider votre saisie libre et la touche Entrée ne l'écrase plus."
+        },
+        {
+          "title": "Vraies rues BAN par commune et ancrage même au décroché rapide",
+          "desc": "Chaque commune utilise désormais la Base Adresse Nationale (BAN) en complément d'OpenStreetMap pour éviter les rues fictives, et finalise l'adresse réelle avant que l'appelant ne l'énonce même si vous décrochez immédiatement."
+        }
+      ]
+    },
+    {
+      "version": "2.11",
+      "date": "16/11/2026",
+      "title": "Relais transport VSAV / Ambulance sans double bilan avec le SMUR",
+      "summary": "Lorsqu'un VSAV ou une ambulance arrive en renfort transport sur les lieux alors que le SMUR a déjà pris en charge le patient, l'équipage effectue directement le relais brancardage et conditionnement sans refaire de bilan secouriste complet.",
+      "highlights": [
+        {
+          "title": "Suppression du double bilan après intervention SMUR",
+          "desc": "Tout VSAV ou ambulance engagé en renfort transport auprès d'un SMUR déjà sur place reconnaît le bilan médical effectué et passe directement en brancardage et installation pour évacuation médicalisée (délai court de 5 à 8 min de jeu)."
+        },
+        {
+          "title": "Messages radio, activités en direct et Mode Expert cohérents",
+          "desc": "Les comptes rendus radio, les étapes en direct dans la file d'engagement et les boutons d'ordre du Mode Expert affichent le relais SMUR plutôt qu'un second bilan secouriste redondant."
+        }
+      ]
+    },
+    {
+      "version": "2.10",
+      "date": "16/11/2026",
+      "title": "Catastrophes jusqu'à 100 victimes, Plan Blanc dès 40 & Recherches multi-victimes",
+      "summary": "Des bilans de catastrophes aléatoires pouvant monter jusqu'à 100 victimes, seuil du Plan Blanc porté à 40 victimes, nouveau motif Accident de bus / autocar et recherche + mise en sécurité réaliste des victimes sur les interventions classiques multi-victimes.",
+      "highlights": [
+        {
+          "title": "Catastrophes aléatoires jusqu'à 100 victimes en Cellule de Crise",
+          "desc": "Les crises majeures (déraillement de train, crash aérien, attentat, carambolage autoroutier, effondrement, épidémie, SEVESO...) tirent désormais un nombre de victimes aléatoire pouvant atteindre 100 blessés, découverts progressivement sur le terrain."
+        },
+        {
+          "title": "Plan Blanc déclenché au seuil de 40 victimes",
+          "desc": "Les bannières d'alerte, demandes radio et réquisitions hospitalières Plan Blanc s'activent désormais à partir de 40 victimes recensées, avec capacité d'accueil renforcée jusqu'à 100 blessés."
+        },
+        {
+          "title": "Accident de bus / autocar & Recherches sur interventions classiques",
+          "desc": "Sur un accident de bus/car, un feu d'immeuble ou un effondrement, le bilan évolue au fil des recherches des pompiers et équipes cynotechniques, avec temps réaliste d'extraction et de mise en sécurité avant évacuation."
+        }
+      ]
+    },
+    {
+      "version": "2.9",
+      "date": "16/11/2026",
+      "title": "Dégagement pompiers / Cyno avant examen SMUR & Police maintenue jusqu'à la fin de crise",
+      "summary": "En Cellule de Crise, les pompiers et équipes cynotechniques doivent désormais localiser, extraire et mettre en sécurité les victimes avant qu'un médecin SMUR/PMA ne puisse les examiner, et toutes les forces de police restent mobilisées sur place jusqu'à la clôture complète de la catastrophe.",
+      "highlights": [
+        {
+          "title": "Chaîne réelle : Recherche (Pompiers / Cyno) → Mise en sécurité → Examen SMUR",
+          "desc": "Les équipes cynotechniques (CYNO) et engins de secours (FPTSR, VSR, FPT, GRIMP, SAV) dégagent et mettent en sécurité chaque victime hors zone dangereuse avant l'examen médical SMUR/PMA, avec priorité de recherche aux chiens pour localiser les victimes enfouies."
+        },
+        {
+          "title": "Police & Gendarmerie maintenues sur les lieux jusqu'à la clôture totale",
+          "desc": "Les patrouilles de Police, Gendarmerie, PSIG et motards ne repartent plus à la validation d'une phase (y compris en Phase 3 ou via passage d'étape) et refusent toute libération prématurée tant que la crise reste active."
+        },
+        {
+          "title": "Suivi en direct de l'extraction & coordination Pause / Vitesse",
+          "desc": "Chaque fiche victime et chaque ligne d'engin pompier/cyno affiche en direct la progression du dégagement avant le relais médical PMA, avec conservation sur pause et changement de vitesse."
+        }
+      ]
+    },
+    {
+      "version": "2.8",
+      "date": "16/11/2026",
+      "title": "Réalisme opérationnel en Cellule de Crise : maintien sur zone, phases strictes & rythme d'examen",
+      "summary": "Les opérations préfectorales gagnent fortement en réalisme : les engins de commandement, secours et bouclage restent engagés sur site jusqu'à la levée du dispositif, les ambulances et SMUR ne sont plus proposés avant la Phase 2, et le recensement comme les examens cliniques suivent une cadence réaliste.",
+      "highlights": [
+        {
+          "title": "Maintien des unités sur site jusqu'à la levée de crise",
+          "desc": "Les moyens de commandement (VPC), forces de l'ordre, incendie/désincarcération, cynotechnie, GRIMP et balisage restent positionnés sur place à travers les phases au lieu de rentrer trop tôt en caserne, avec des durées opérationnelles environ doublées."
+        },
+        {
+          "title": "Aucune proposition SMUR / Ambulances avant la Phase 2",
+          "desc": "La Phase 1 est dédiée au bouclage, au commandement, à la neutralisation des risques et aux premiers sauvetages ; les créneaux médicaux (PCM, SMUR, VSAV, AMB) ainsi que les boutons d'engagement PC SMUR / transport sur la Fiche n'apparaissent qu'en Phase 2 (notamment sur Inondation et Épidémie)."
+        },
+        {
+          "title": "Recensement et examen médical des victimes beaucoup plus progressifs",
+          "desc": "Seules 1 à 2 victimes initiales sont signalées au déclenchement ; la découverte progresse ensuite victime par victime selon les équipes de recherche réellement sur place (~22 s/vague) et les examens cliniques au PMA s'échelonnent individuellement (12–19 s par patient)."
+        }
+      ]
+    },
+    {
+      "version": "2.7",
+      "date": "15/11/2026",
+      "title": "Examen médical patient par patient au PMA & Correction des durées d'opération",
+      "summary": "En Cellule de Crise, chaque victime découverte doit désormais être examinée cliniquement par les équipes du PMA avant de pouvoir être orientée vers un hôpital, et l'affichage de durée d'opération des véhicules maintenus sur zone (VSAV, SMUR, PCM) est fiabilisé.",
+      "highlights": [
+        {
+          "title": "Examen clinique individuel obligatoire avant orientation",
+          "desc": "À l'arrivée du PC Médical / SMUR, les équipes sur place examinent les victimes les unes après les autres (avec barre de progression en direct par patient) : tant qu'un patient n'est pas examiné, son triage, ses constantes et son orientation hospitalière restent verrouillés."
+        },
+        {
+          "title": "Correction du temps d'opération / maintien au PMA sur catastrophe",
+          "desc": "Les véhicules maintenus en attente active au PMA sur zone COD (VSAV, AMB, UMH, PCM, SMUR) n'affichent plus un compte à rebours erroné de 24 h (~1436 min / étape 2/3) mais leur examen patient en direct ou un maintien propre sur dispositif."
+        },
+        {
+          "title": "Synchronisation Pause & Vitesse sur les examens PMA",
+          "desc": "Les changements de vitesse (x1 à x20), les mises en pause et les restaurations de session conservent exactement l'avancement des examens patients et les statuts PMA."
+        }
+      ]
+    },
+    {
+      "version": "2.6",
+      "date": "15/11/2026",
+      "title": "Découverte progressive des victimes en Cellule de Crise",
+      "summary": "Les victimes d'une catastrophe ne sont plus toutes connues dès la première seconde : les équipes de reconnaissance et de secours découvrent les blessés par vagues successives au fil de leur arrivée et du ratissage du périmètre.",
+      "highlights": [
+        {
+          "title": "Bilan initial provisoire puis découverte au fur et à mesure",
+          "desc": "Au déclenchement d'une catastrophe, seules les 2 à 5 premières victimes signalées apparaissent (bilan provisoire), puis de nouvelles victimes sont découvertes par vagues à l'arrivée des engins, lors des reconnaissances et au passage des phases."
+        },
+        {
+          "title": "Déclenchement dynamique du Plan Blanc (> 15 victimes)",
+          "desc": "Lorsque la découverte progressive fait franchir le seuil des 15 victimes sur zone, l'ARS / Cellule de Crise et les unités médicales demandent automatiquement l'activation du Plan Blanc sur les hôpitaux à proximité."
+        },
+        {
+          "title": "Maintien réaliste des vecteurs PMA & consolidation à la clôture",
+          "desc": "Les ambulances et moyens PMA maintenus sur place restent mobilisés tant que des victimes restent à découvrir ou à évacuer sur zone, avec consolidation complète du bilan en fin d'opération."
+        }
+      ]
+    },
+    {
+      "version": "2.5",
+      "date": "15/11/2026",
+      "title": "Géolocalisation autoroutière exacte & Enquêtes d'origine post-catastrophe",
+      "summary": "Les carambolages autoroutiers en Cellule de Crise se positionnent désormais exclusivement sur de réelles autoroutes et voies rapides à 2x2 voies, et une enquête judiciaire/PTS sur l'origine du sinistre peut être lancée après toute catastrophe non naturelle.",
+      "highlights": [
+        {
+          "title": "Carambolage autoroutier recalé sur les vraies autoroutes et 2x2 voies",
+          "desc": "Fini les positionnements hors axe en centre-bourg (comme à Bourguébus sur la D41) : le scénario carambolage pioche uniquement dans les tracés vérifiés d'autoroutes et voies rapides (A13, A84, A88, RN158, N814… dans le Calvados comme dans tous les départements générés)."
+        },
+        {
+          "title": "Enquête d'origine après chaque catastrophe (hors aléa naturel)",
+          "desc": "Dès la phase finale ou après la clôture du dispositif COD, dépêchez un OPJ, un laboratoire PTS ou la Gendarmerie (ou activez l'expertise COD/Parquet) depuis la Fiche Catastrophe ou l'onglet Cellule de Crise pour déterminer si la cause est accidentelle, naturelle ou suspecte."
+        },
+        {
+          "title": "Ouverture automatique d'un dossier dans « ⚖️ Enquêtes » si suspect",
+          "desc": "Lorsque l'enquête d'origine conclut à un acte suspect, malveillant ou criminel, un dossier complet (suspect, faits, actes OPJ, réquisitions, tribunal et prison) est automatiquement ouvert dans la section ⚖️ Enquêtes."
+        },
+        {
+          "title": "Exemption automatique des catastrophes naturelles",
+          "desc": "Les événements purement naturels (Tempête Vigilance Rouge, Inondation majeure) et l'escorte VIP préventive n'ouvrent pas d'enquête judiciaire superflue."
+        }
+      ]
+    },
+    {
+      "version": "2.4",
+      "date": "15/11/2026",
+      "title": "Bulletin automatique des mises à jour aux joueurs inscrits",
+      "summary": "Recevez désormais automatiquement un récapitulatif par email des nouveautés après chaque mise à jour du simulateur, gérez vos préférences depuis votre profil et pilotez les diffusions depuis la console administrateur.",
+      "highlights": [
+        {
+          "title": "Envoi automatique des nouveautés après mise à jour",
+          "desc": "Lors de chaque déploiement serveur (install.sh), un email officiel présentant la nouvelle version et ses évolutions est expédié aux joueurs inscrits via webmaster.frresponder112@gulehome.fr."
+        },
+        {
+          "title": "Consentement & désinscription en 1 clic",
+          "desc": "Cochez ou décochez la réception des annonces dès l'inscription, à tout moment dans Mon profil ou en 1 clic via le lien de désabonnement présent dans chaque email."
+        },
+        {
+          "title": "Panneau Admin « Diffusion des nouveautés »",
+          "desc": "Dans Gestion des comptes, pré-remplissez automatiquement la fiche de version, envoyez un aperçu test, choisissez l'audience (tous les inscrits valides ou emails vérifiés) et suivez l'envoi en direct sans doublon."
+        },
+        {
+          "title": "Rappel BÊTA v2.3 — Cellule de Crise COD",
+          "desc": "12 catastrophes majeures (dont Alerte épidémie / NRBC-Bio, Effondrement USAR, Méga-feu de forêt et Carambolage autoroutier), colonnes de 16 à 26 engins, propositions modifiables dans Ressources, messages radio au-dessus de la vidéo et verrouillage triage/évacuation sur PC Médical & transport."
+        }
+      ]
+    },
+    {
+      "version": "2.3",
+      "date": "15/11/2026",
+      "title": "Cellule de Crise massive, Proposition de moyens & 4 nouvelles catastrophes",
+      "summary": "Refonte complète des moyens engagés en Cellule de Crise COD, rythme d'opération ralenti, messages radio affichés directement au-dessus de la vidéo, verrouillage réaliste du triage/orientation et 4 nouvelles catastrophes majeures.",
+      "highlights": [
+        {
+          "title": "Colonnes ORSEC réalistes & Proposition de moyens",
+          "desc": "16 à 26 véhicules engagés par catastrophe, phases d'au moins 40 s et onglet Ressources avec proposition modifiable (remplacer, retirer, réinitialiser, renfort libre)."
+        },
+        {
+          "title": "Appels radio au-dessus de la vidéo de crise",
+          "desc": "Les demandes radio et ordres Mode Expert s'affichent directement au-dessus du flux vidéo dans la Fiche Catastrophe et disparaissent immédiatement après validation."
+        },
+        {
+          "title": "Verrouillage triage PC/SMUR & priorité transport sur place",
+          "desc": "Le bilan UA/UR/DCD reste verrouillé sans PC Médical / SMUR sur place, l'évacuation exige un vecteur de transport engagé et priorise automatiquement les moyens déjà sur place."
+        },
+        {
+          "title": "4 nouvelles catastrophes majeures (12 au total)",
+          "desc": "Ajout d'Alerte Épidémie / NRBC-Bio, Effondrement d'immeuble (USAR), Méga-feu de forêt et Carambolage autoroutier."
+        }
+      ]
+    }
+  ]
+}
