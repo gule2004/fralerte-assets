@@ -1,0 +1,20 @@
+[Unit]
+Description=First Responder 112 France - registre des sessions
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /opt/fr112-sessions/sessions-server.js
+Environment=PORT=3112
+Environment=MAX_SESSIONS=10
+Environment=DATA_FILE=/var/lib/fr112-sessions/sessions.json
+Restart=always
+RestartSec=3
+DynamicUser=yes
+StateDirectory=fr112-sessions
+UMask=0077
+MemoryMax=1G
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
